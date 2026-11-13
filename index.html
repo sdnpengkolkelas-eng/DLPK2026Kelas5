@@ -4760,6 +4760,31 @@
             color: #0B6EA6 !important;
             -webkit-text-fill-color: #0B6EA6 !important;
         }
+        @media (min-width: 768px) {
+            #page-journal > .page-section-header {
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                align-items: center;
+            }
+            #page-journal > .page-section-header > .journal-title-column,
+            #page-journal > .page-section-header > .page-section-header-controls {
+                box-sizing: border-box;
+                width: 100%;
+                max-width: 352px;
+                min-width: 0;
+                height: 63px;
+            }
+            #page-journal > .page-section-header > .page-section-header-controls {
+                justify-self: end;
+                justify-content: space-between;
+            }
+            #page-journal > .page-section-header > .page-section-header-controls #journal-date-label {
+                flex: 1;
+                min-width: 0;
+                padding-left: 8px;
+                padding-right: 8px;
+            }
+        }
 
         #main-scroll-area .page-section-header > div:first-child > div:first-child {
             background: #E0F2FE !important;
@@ -5469,13 +5494,13 @@
 
             <div id="page-journal" class="hidden space-y-8 page-transition">
                 <div class="page-section-header flex flex-col md:flex-row justify-between items-start md:items-center bg-[rgba(15,23,42,0.8)] p-8 rounded-3xl border border-[rgba(0,212,255,0.12)] gap-6">
-                    <div class="flex items-center gap-5 rounded-2xl">
+                    <div class="journal-title-column flex items-center gap-5 rounded-2xl min-w-0 w-full md:w-auto">
                         <div class="w-14 h-14 bg-[#F8FAFC] flex items-center justify-center text-[var(--primary)] border border-[var(--border)]" style="border-radius: 24px !important; overflow: hidden !important;">
                             <i data-lucide="book-open" class="w-7 h-7"></i>
                         </div>
-                        <div class="flex flex-col">
+                        <div class="flex flex-col min-w-0 flex-1">
                             <h3 class="text-2xl font-black tracking-tight" style="color: #0B6EA6 !important; -webkit-text-fill-color: #0B6EA6 !important;">Jurnal Harian</h3>
-                            <p class="text-[10px] font-bold uppercase tracking-[0.2em] mt-1" style="color: #0B6EA6 !important; -webkit-text-fill-color: #0B6EA6 !important;">Laporan Kegiatan Belajar Mengajar</p>
+                            <p class="w-full max-w-full text-[9px] font-bold uppercase tracking-[0.12em] leading-relaxed mt-1 whitespace-normal" style="color: #0B6EA6 !important; -webkit-text-fill-color: #0B6EA6 !important; overflow-wrap:anywhere;"><span class="block">Laporan Kegiatan</span><span class="block">Belajar Mengajar</span></p>
                         </div>
                     </div>
                     <div class="page-section-header-controls flex items-center gap-3 bg-[rgba(255,255,255,0.04)] p-2 rounded-2xl border border-[var(--border)]">
@@ -5495,11 +5520,21 @@
                             <div class="space-y-6">
                                 <div>
                                     <label class="text-[10px] font-black text-[var(--text-muted)] uppercase tracking-widest mb-2 block ml-1">Mata Pelajaran</label>
-                                    <select id="jrn-mapel" class="modern-input font-bold text-[var(--text-main)]"></select>
+                                    <select id="jrn-mapel" class="modern-input font-bold text-[var(--text-main)]" onchange="perbaruiPilihanCPJurnal('')"></select>
+                                </div>
+                                <div>
+                                    <label class="text-[10px] font-black text-[var(--text-muted)] uppercase tracking-widest mb-2 block ml-1">Semester</label>
+                                    <select id="jrn-semester" class="modern-input font-bold text-[var(--text-main)]" onchange="perbaruiPilihanCPJurnal('')">
+                                        <option value="">Pilih semester</option>
+                                        <option value="semester1">Semester 1</option>
+                                        <option value="semester2">Semester 2</option>
+                                    </select>
                                 </div>
                                 <div>
                                     <label class="text-[10px] font-black text-[var(--text-muted)] uppercase tracking-widest mb-2 block ml-1">CP/ATP</label>
-                                    <textarea id="jrn-cp" rows="4" class="modern-input font-medium text-[var(--text-main)] text-sm" placeholder="Deskripsikan CP/ATP..."></textarea>
+                                    <select id="jrn-cp" class="modern-input font-medium text-[var(--text-main)] text-sm">
+                                        <option value="">Pilih mata pelajaran dan semester terlebih dahulu</option>
+                                    </select>
                                 </div>
                                 <div>
                                     <label class="text-[10px] font-black text-[var(--text-muted)] uppercase tracking-widest mb-2 block ml-1">Materi Pokok</label>
@@ -5878,17 +5913,17 @@
                             <div>
                                 <div class="page-section-kicker text-[9px] font-black uppercase tracking-[.2em] mb-1" style="color:#006B8F;">Manajemen Kurikulum</div>
                                 <h2 class="text-2xl font-black tracking-tight" style="color:#172033;">CP/ATP</h2>
-                                <p class="text-[11px] mt-1" style="color:#475569;">Upload dan kelola dokumen CP/ATP per mata pelajaran</p>
+                                <p class="text-[11px] mt-1" style="color:#475569;">Isi dan kelola CP/ATP per mata pelajaran dan semester</p>
                             </div>
                         </div>
                         <button onclick="bukaModalUploadCP()" class="flex items-center gap-2 px-5 py-3 rounded-xl font-black text-[11px] uppercase tracking-wider cursor-pointer flex-shrink-0 border-none" style="background:#006B8F;color:#FFFFFF;box-shadow:0 4px 14px rgba(0,107,143,0.22);">
-                            <i data-lucide="upload" class="w-4 h-4"></i> Upload CP/ATP
+                            <i data-lucide="plus" class="w-4 h-4"></i> Tambah CP/ATP
                         </button>
                     </div>
                 </div>
                 <div class="document-frame-content">
                     <div id="cp-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
-                    <div class="document-frame-note">Kelola dokumen CP/ATP dan buka berkas yang tersimpan.</div>
+                    <div class="document-frame-note">Isi satu CP/ATP per baris pada semester yang sesuai; setiap butir dapat dipilih di Jurnal Harian.</div>
                 </div>
                 </div>
             </div>
@@ -6018,22 +6053,24 @@
             </div>
 
             <div id="m-cp-upload" class="cp-modal hidden fixed inset-0 z-[60] flex items-center justify-center p-4" style="background:rgba(15,23,42,0.42);backdrop-filter:blur(6px);">
-                <div class="relative w-full max-w-md rounded-3xl p-8 space-y-5" style="background:#FFFFFF;border:1px solid #B8D7E0;box-shadow:0 20px 50px rgba(15,23,42,0.18);">
+                <div class="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-3xl p-8 space-y-5" style="background:#FFFFFF;border:1px solid #B8D7E0;box-shadow:0 20px 50px rgba(15,23,42,0.18);">
                     <div class="flex items-center justify-between">
                         <div class="flex items-center gap-3">
-                            <div class="w-9 h-9 rounded-xl flex items-center justify-center" style="background:#E0F2FE;border:1px solid #8CCCDC;color:#006B8F;"><i data-lucide="upload" class="w-4 h-4"></i></div>
-                            <span class="font-black text-sm uppercase tracking-wider" style="color:#172033;">Upload CP/ATP</span>
+                            <div class="w-9 h-9 rounded-xl flex items-center justify-center" style="background:#E0F2FE;border:1px solid #8CCCDC;color:#006B8F;"><i data-lucide="plus" class="w-4 h-4"></i></div>
+                            <span class="font-black text-sm uppercase tracking-wider" style="color:#172033;">Tambah CP/ATP</span>
                         </div>
                         <button onclick="document.getElementById('m-cp-upload').classList.add('hidden')" class="w-8 h-8 rounded-lg flex items-center justify-center" style="background:#F1F5F9;color:#475569;"><i data-lucide="x" class="w-4 h-4"></i></button>
                     </div>
                     <div class="space-y-4">
-                        <div><label class="text-[10px] font-black uppercase tracking-widest mb-2 block" style="color:#475569;">Link Dokumen (Google Drive / URL)</label><input type="url" id="cp-form-url" class="modern-input font-bold" placeholder="https://drive.google.com/..."></div>
-                        <div><label class="text-[10px] font-black uppercase tracking-widest mb-2 block" style="color:#475569;">Judul CP/ATP</label><input type="text" id="cp-form-judul" class="modern-input font-bold" placeholder="Contoh: CP/ATP Matematika Fase C"></div>
                         <div class="grid grid-cols-2 gap-3">
                             <div><label class="text-[10px] font-black uppercase tracking-widest mb-2 block" style="color:#475569;">Mata Pelajaran</label><input type="text" id="cp-form-mapel" class="modern-input font-bold" placeholder="Matematika"></div>
                             <div><label class="text-[10px] font-black uppercase tracking-widest mb-2 block" style="color:#475569;">Kelas/Fase</label><input type="text" id="cp-form-kelas" class="modern-input font-bold" placeholder="V / C"></div>
                         </div>
                         <div><label class="text-[10px] font-black uppercase tracking-widest mb-2 block" style="color:#475569;">Tahun Ajaran</label><input type="text" id="cp-form-tahun" class="modern-input font-bold" placeholder="2026/2027"></div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div><label class="text-[10px] font-black uppercase tracking-widest mb-2 block" style="color:#475569;">CP/ATP Semester 1</label><textarea id="cp-form-semester1" rows="6" class="modern-input font-medium" placeholder="Satu CP/ATP per baris..."></textarea><p class="text-[10px] mt-1" style="color:#64748B;">Setiap baris menjadi pilihan CP/ATP di Jurnal Harian.</p></div>
+                            <div><label class="text-[10px] font-black uppercase tracking-widest mb-2 block" style="color:#475569;">CP/ATP Semester 2</label><textarea id="cp-form-semester2" rows="6" class="modern-input font-medium" placeholder="Satu CP/ATP per baris..."></textarea><p class="text-[10px] mt-1" style="color:#64748B;">Setiap baris menjadi pilihan CP/ATP di Jurnal Harian.</p></div>
+                        </div>
                     </div>
                     <div class="flex gap-3 pt-1">
                         <button onclick="document.getElementById('m-cp-upload').classList.add('hidden')" class="flex-1 py-3 rounded-xl font-black text-[10px] uppercase tracking-widest" style="background:#F1F5F9;color:#475569;border:1px solid #CBD5E1;">Batal</button>
@@ -6043,14 +6080,16 @@
             </div>
 
             <div id="m-cp-edit" class="cp-modal hidden fixed inset-0 z-[60] flex items-center justify-center p-4" style="background:rgba(15,23,42,0.42);backdrop-filter:blur(6px);">
-                <div class="relative w-full max-w-md rounded-3xl p-8 space-y-5" style="background:#FFFFFF;border:1px solid #B8D7E0;box-shadow:0 20px 50px rgba(15,23,42,0.18);">
+                <div class="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-3xl p-8 space-y-5" style="background:#FFFFFF;border:1px solid #B8D7E0;box-shadow:0 20px 50px rgba(15,23,42,0.18);">
                     <div class="flex items-center justify-between"><span class="font-black text-sm uppercase tracking-wider" style="color:#172033;">Edit CP/ATP</span><button onclick="document.getElementById('m-cp-edit').classList.add('hidden')" class="w-8 h-8 rounded-lg flex items-center justify-center" style="background:#F1F5F9;color:#475569;"><i data-lucide="x" class="w-4 h-4"></i></button></div>
                     <input type="hidden" id="cp-edit-id">
                     <div class="space-y-4">
-                        <input type="text" id="cp-edit-judul" class="modern-input font-bold" placeholder="Judul CP/ATP">
-                        <input type="url" id="cp-edit-url" class="modern-input font-bold" placeholder="Link dokumen">
-                        <div class="grid grid-cols-2 gap-3"><input type="text" id="cp-edit-mapel" class="modern-input font-bold" placeholder="Mata Pelajaran"><input type="text" id="cp-edit-kelas" class="modern-input font-bold" placeholder="Kelas/Fase"></div>
-                        <input type="text" id="cp-edit-tahun" class="modern-input font-bold" placeholder="Tahun Ajaran">
+                        <div class="grid grid-cols-2 gap-3"><div><label class="text-[10px] font-black uppercase tracking-widest mb-2 block" style="color:#475569;">Mata Pelajaran</label><input type="text" id="cp-edit-mapel" class="modern-input font-bold" placeholder="Mata Pelajaran"></div><div><label class="text-[10px] font-black uppercase tracking-widest mb-2 block" style="color:#475569;">Kelas/Fase</label><input type="text" id="cp-edit-kelas" class="modern-input font-bold" placeholder="Kelas/Fase"></div></div>
+                        <div><label class="text-[10px] font-black uppercase tracking-widest mb-2 block" style="color:#475569;">Tahun Ajaran</label><input type="text" id="cp-edit-tahun" class="modern-input font-bold" placeholder="Tahun Ajaran"></div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div><label class="text-[10px] font-black uppercase tracking-widest mb-2 block" style="color:#475569;">CP/ATP Semester 1</label><textarea id="cp-edit-semester1" rows="6" class="modern-input font-medium" placeholder="Satu CP/ATP per baris..."></textarea><p class="text-[10px] mt-1" style="color:#64748B;">Setiap baris menjadi pilihan CP/ATP di Jurnal Harian.</p></div>
+                            <div><label class="text-[10px] font-black uppercase tracking-widest mb-2 block" style="color:#475569;">CP/ATP Semester 2</label><textarea id="cp-edit-semester2" rows="6" class="modern-input font-medium" placeholder="Satu CP/ATP per baris..."></textarea><p class="text-[10px] mt-1" style="color:#64748B;">Setiap baris menjadi pilihan CP/ATP di Jurnal Harian.</p></div>
+                        </div>
                     </div>
                     <div class="flex gap-3"><button onclick="document.getElementById('m-cp-edit').classList.add('hidden')" class="flex-1 py-3 rounded-xl font-black text-[10px] uppercase tracking-widest" style="background:#F1F5F9;color:#475569;border:1px solid #CBD5E1;">Batal</button><button onclick="simpanEditCapaianPembelajaran()" class="flex-[2] py-3 rounded-xl font-black text-[10px] uppercase tracking-widest border-none" style="background:#006B8F;color:#FFFFFF;">Simpan</button></div>
                 </div>
@@ -7284,14 +7323,24 @@
             document.getElementById('journal-date-label').innerText = new Intl.DateTimeFormat('id-ID', { dateStyle: 'full' }).format(currentJournalDate);
             
             const combo = document.getElementById('jrn-mapel');
-            if(combo) combo.innerHTML = subjects.map(s => `<option value="${s}">${s}</option>`).join('');
+            const semesterCombo = document.getElementById('jrn-semester');
+            const cpCombo = document.getElementById('jrn-cp');
+            if (combo) {
+                const selectedMapel = combo.value;
+                const selectedSemester = semesterCombo.value;
+                const selectedCP = cpCombo.value;
+                combo.innerHTML = '<option value="">Pilih mata pelajaran</option>' + subjects.map(s => `<option value="${escapeTeksCP(s)}">${escapeTeksCP(s)}</option>`).join('');
+                combo.value = selectedMapel;
+                semesterCombo.value = selectedSemester;
+                perbaruiPilihanCPJurnal(selectedCP);
+            }
             
             const dayLogs = journalData[dateKey] || {};
             const list = document.getElementById('journal-day-list');
             if(!list) return;
             list.innerHTML = Object.entries(dayLogs).map(([id, log]) => `
                 <tr style="border-bottom:1px solid rgba(0,212,255,0.08);transition:background 0.2s;" onmouseover="this.style.background='rgba(0,212,255,0.05)'" onmouseout="this.style.background='transparent'">
-                    <td class="px-6 py-4 font-black text-[10px] text-[var(--primary)] uppercase tracking-tighter">${log.mapel}</td>
+                    <td class="px-6 py-4 font-black text-[10px] text-[var(--primary)] uppercase tracking-tighter">${log.mapel}${log.semester ? `<span class="block mt-1 text-[9px] font-bold" style="color:#94A3B8;">${log.semester === 'semester2' ? 'SEMESTER 2' : 'SEMESTER 1'}</span>` : ''}</td>
                     <td class="px-6 py-4 text-[10px] font-medium leading-relaxed max-w-xs text-wrap whitespace-normal" style="color:#9CA3AF;font-style:italic;">${log.cp}</td>
                     <td class="px-6 py-4 text-[10px] font-semibold leading-relaxed max-w-xs text-wrap whitespace-normal" style="color:#E5E7EB;">${log.materi}</td>
                     <td class="px-6 py-4 text-center">
@@ -7306,10 +7355,37 @@
             lucide.createIcons();
         }
 
+        function perbaruiPilihanCPJurnal(selectedCP) {
+            const cpCombo = document.getElementById('jrn-cp');
+            const mapel = document.getElementById('jrn-mapel').value.trim().toLocaleLowerCase('id-ID');
+            const semester = document.getElementById('jrn-semester').value;
+            const currentCP = selectedCP === undefined ? cpCombo.value : selectedCP;
+            if (!mapel || !semester) {
+                cpCombo.innerHTML = '<option value="">Pilih mata pelajaran dan semester terlebih dahulu</option>';
+                if (currentCP) {
+                    cpCombo.innerHTML += `<option value="${escapeTeksCP(currentCP)}">${escapeTeksCP(currentCP)} (isian jurnal lama)</option>`;
+                    cpCombo.value = currentCP;
+                }
+                return;
+            }
+
+            const availableCP = Object.values(capaianPembelajaranData)
+                .filter(item => item && (item.mapel || '').trim().toLocaleLowerCase('id-ID') === mapel)
+                .reduce((all, item) => all.concat(daftarButirCP(item[semester])), []);
+            const uniqueCP = Array.from(new Set(availableCP));
+            let options = '<option value="">Pilih CP/ATP</option>' + uniqueCP.map(item => `<option value="${escapeTeksCP(item)}">${escapeTeksCP(item)}</option>`).join('');
+            if (currentCP && !uniqueCP.includes(currentCP)) {
+                options += `<option value="${escapeTeksCP(currentCP)}">${escapeTeksCP(currentCP)} (isian jurnal lama)</option>`;
+            }
+            cpCombo.innerHTML = options;
+            cpCombo.value = currentCP || '';
+        }
+
         function editJournalEntry(dateKey, id) {
             const entry = journalData[dateKey][id];
             document.getElementById('jrn-mapel').value = entry.mapel;
-            document.getElementById('jrn-cp').value = entry.cp;
+            document.getElementById('jrn-semester').value = entry.semester || '';
+            perbaruiPilihanCPJurnal(entry.cp || '');
             document.getElementById('jrn-materi').value = entry.materi;
             document.getElementById('jrn-edit-id').value = id;
             
@@ -7321,6 +7397,9 @@
         }
 
         function cancelEditJournal() {
+            document.getElementById('jrn-mapel').value = "";
+            document.getElementById('jrn-semester').value = "";
+            perbaruiPilihanCPJurnal('');
             document.getElementById('jrn-cp').value = "";
             document.getElementById('jrn-materi').value = "";
             document.getElementById('jrn-edit-id').value = "";
@@ -7335,19 +7414,20 @@
             const y = currentJournalDate.getFullYear(), m = currentJournalDate.getMonth() + 1, d = currentJournalDate.getDate();
             const dateKey = `${y}-${m.toString().padStart(2, '0')}-${d.toString().padStart(2, '0')}`;
             const mapel = document.getElementById('jrn-mapel').value;
+            const semester = document.getElementById('jrn-semester').value;
             const cp = document.getElementById('jrn-cp').value;
             const materi = document.getElementById('jrn-materi').value;
             const editId = document.getElementById('jrn-edit-id').value;
             
-            if(!cp || !materi) { showToast("CP dan Materi harus diisi!", "error"); return; }
+            if (!mapel || !semester || !cp || !materi) { showToast("Mata pelajaran, semester, CP/ATP, dan materi harus diisi!", "error"); return; }
             
             if(editId) {
-                db.ref(`journal/${dateKey}/${editId}`).update({ mapel, cp, materi }).then(() => {
+                db.ref(`journal/${dateKey}/${editId}`).update({ mapel, semester, cp, materi }).then(() => {
                     cancelEditJournal();
                     showToast("Jurnal KBM berhasil diperbarui!");
                 });
             } else {
-                db.ref(`journal/${dateKey}`).push({ mapel, cp, materi }).then(() => {
+                db.ref(`journal/${dateKey}`).push({ mapel, semester, cp, materi }).then(() => {
                     document.getElementById('jrn-cp').value = "";
                     document.getElementById('jrn-materi').value = "";
                     showToast("Jurnal KBM berhasil disimpan!");
@@ -8562,11 +8642,28 @@
         let capaianPembelajaranData = {};
 
         function bukaModalUploadCP() {
-            ['cp-form-url', 'cp-form-judul', 'cp-form-mapel', 'cp-form-kelas', 'cp-form-tahun'].forEach(id => {
+            ['cp-form-mapel', 'cp-form-kelas', 'cp-form-tahun', 'cp-form-semester1', 'cp-form-semester2'].forEach(id => {
                 document.getElementById(id).value = '';
             });
             document.getElementById('m-cp-upload').classList.remove('hidden');
             lucide.createIcons();
+        }
+
+        function escapeTeksCP(value) {
+            return String(value || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+        }
+
+        function daftarButirCP(value) {
+            const entries = Array.isArray(value)
+                ? value
+                : (value && typeof value === 'object'
+                    ? Object.values(value)
+                    : (typeof value === 'string' ? value.split(/\r?\n/) : []));
+            return entries.reduce((all, item) => all.concat(String(item || '').split(/\r?\n/).map(text => text.trim()).filter(Boolean)), []);
+        }
+
+        function teksDaftarCP(id) {
+            return daftarButirCP(document.getElementById(id).value);
         }
 
         function normalisasiLinkDokumen(url) {
@@ -8576,15 +8673,13 @@
 
         function simpanCapaianPembelajaran() {
             const data = {
-                url: normalisasiLinkDokumen(document.getElementById('cp-form-url').value.trim()),
-                judul: document.getElementById('cp-form-judul').value.trim(),
                 mapel: document.getElementById('cp-form-mapel').value.trim(),
                 kelas: document.getElementById('cp-form-kelas').value.trim(),
                 tahun: document.getElementById('cp-form-tahun').value.trim(),
+                semester1: teksDaftarCP('cp-form-semester1'),
+                semester2: teksDaftarCP('cp-form-semester2'),
                 tanggal: new Date().toLocaleDateString('id-ID')
             };
-            if (!data.url) { showToast('Masukkan link dokumen CP/ATP!', 'error'); return; }
-            if (!data.judul) { showToast('Isi judul CP/ATP!', 'error'); return; }
             if (!data.mapel) { showToast('Isi mata pelajaran!', 'error'); return; }
             db.ref('capaianPembelajaran').push(data).then(() => {
                 document.getElementById('m-cp-upload').classList.add('hidden');
@@ -8597,23 +8692,36 @@
             if (!grid) return;
             const items = Object.entries(capaianPembelajaranData).sort(([, a], [, b]) => (b.tanggal || '').localeCompare(a.tanggal || ''));
             if (!items.length) {
-                grid.innerHTML = `<div class="col-span-3 text-center py-16" style="color:#475569;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;">Belum ada dokumen CP/ATP - klik Upload CP/ATP untuk menambahkan</div>`;
+                grid.innerHTML = `<div class="col-span-3 text-center py-16" style="color:#475569;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;">Belum ada isian CP/ATP - klik Tambah CP/ATP untuk mengisi</div>`;
                 return;
             }
-            grid.innerHTML = items.map(([id, v]) => `
-                <div class="infographic-doc-card" style="--card-accent:#006B8F;display:flex;flex-direction:column;align-items:center;gap:8px;" onclick="if (!event.target.closest('button,a')) this.querySelector('a').click()">
-                    <div class="infographic-art" style="background:#E0F2FE;">
-                        <i data-lucide="target" style="width:28px;height:28px;color:#006B8F;"></i>
-                        <div class="infographic-title">${v.judul || '-'}</div>
-                        <div class="infographic-meta">${v.mapel || ''}${v.kelas ? ` · ${v.kelas}` : ''}</div>
+            grid.innerHTML = items.map(([id, v]) => {
+                const semesterPanel = (semester, content) => `
+                    <section class="rounded-xl p-4" style="background:#F8FAFC;border:1px solid #E2E8F0;">
+                        <h3 class="text-[10px] font-black uppercase tracking-widest mb-2" style="color:#006B8F;">Semester ${semester}</h3>
+                        ${daftarButirCP(content).length
+                            ? `<ol class="list-decimal pl-5 space-y-1 text-xs leading-relaxed" style="color:#334155;">${daftarButirCP(content).map(item => `<li style="overflow-wrap:anywhere;">${escapeTeksCP(item)}</li>`).join('')}</ol>`
+                            : '<div class="text-xs" style="color:#94A3B8;">Belum diisi</div>'}
+                    </section>`;
+                const legacyNote = v.url && !v.semester1 && !v.semester2
+                    ? '<p class="text-[10px] font-semibold" style="color:#B45309;">Data lama berupa tautan. Edit untuk mengisi CP/ATP langsung di sini.</p>'
+                    : '';
+                return `
+                <article class="rounded-2xl p-5 space-y-4" style="background:#FFFFFF;border:1px solid #B8D7E0;box-shadow:0 6px 18px rgba(15,23,42,0.06);">
+                    <div class="flex items-start justify-between gap-3">
+                        <div class="min-w-0">
+                            <h3 class="font-black text-base" style="color:#172033;">${escapeTeksCP(v.mapel) || 'Mata Pelajaran'}</h3>
+                            <p class="text-[10px] font-bold mt-1" style="color:#64748B;">${[v.kelas, v.tahun].filter(Boolean).map(escapeTeksCP).join(' · ')}</p>
+                        </div>
+                        <div class="flex gap-2 flex-shrink-0">
+                            <button onclick="bukaEditCapaianPembelajaran('${id}')" class="w-8 h-8 rounded-lg flex items-center justify-center" style="background:#EFF6FF;border:1px solid #BFDBFE;" title="Edit"><i data-lucide="pencil" class="w-4 h-4" style="color:#2563EB;"></i></button>
+                            <button onclick="hapusCapaianPembelajaran('${id}')" class="w-8 h-8 rounded-lg flex items-center justify-center" style="background:#FEF2F2;border:1px solid #FECACA;" title="Hapus"><i data-lucide="trash-2" class="w-4 h-4" style="color:#DC2626;"></i></button>
+                        </div>
                     </div>
-                    <div class="infographic-footer-icon"><i data-lucide="target"></i></div>
-                    <div class="infographic-actions" style="display:flex;gap:5px;">
-                        <a href="${v.url}" target="_blank" onclick="event.stopPropagation()" style="background:#E0F2FE;border:1px solid #8CCCDC;" title="Buka CP/ATP"><i data-lucide="eye" style="color:#006B8F;"></i></a>
-                        <button onclick="bukaEditCapaianPembelajaran('${id}')" style="background:#EFF6FF;border:1px solid #BFDBFE;" title="Edit"><i data-lucide="pencil" style="color:#2563EB;"></i></button>
-                        <button onclick="hapusCapaianPembelajaran('${id}')" style="background:#FEF2F2;border:1px solid #FECACA;" title="Hapus"><i data-lucide="trash-2" style="color:#DC2626;"></i></button>
-                    </div>
-                </div>`).join('');
+                    ${legacyNote}
+                    <div class="space-y-3">${semesterPanel(1, v.semester1)}${semesterPanel(2, v.semester2)}</div>
+                </article>`;
+            }).join('');
             lucide.createIcons();
         }
 
@@ -8621,24 +8729,26 @@
             const v = capaianPembelajaranData[id];
             if (!v) return;
             document.getElementById('cp-edit-id').value = id;
-            document.getElementById('cp-edit-judul').value = v.judul || '';
-            document.getElementById('cp-edit-url').value = v.url || '';
             document.getElementById('cp-edit-mapel').value = v.mapel || '';
             document.getElementById('cp-edit-kelas').value = v.kelas || '';
             document.getElementById('cp-edit-tahun').value = v.tahun || '';
+            document.getElementById('cp-edit-semester1').value = daftarButirCP(v.semester1).join('\n');
+            document.getElementById('cp-edit-semester2').value = daftarButirCP(v.semester2).join('\n');
             document.getElementById('m-cp-edit').classList.remove('hidden');
         }
 
         function simpanEditCapaianPembelajaran() {
             const id = document.getElementById('cp-edit-id').value;
             const data = {
-                judul: document.getElementById('cp-edit-judul').value.trim(),
-                url: normalisasiLinkDokumen(document.getElementById('cp-edit-url').value.trim()),
                 mapel: document.getElementById('cp-edit-mapel').value.trim(),
                 kelas: document.getElementById('cp-edit-kelas').value.trim(),
-                tahun: document.getElementById('cp-edit-tahun').value.trim()
+                tahun: document.getElementById('cp-edit-tahun').value.trim(),
+                semester1: teksDaftarCP('cp-edit-semester1'),
+                semester2: teksDaftarCP('cp-edit-semester2'),
+                url: null,
+                judul: null
             };
-            if (!data.judul || !data.url || !data.mapel) { showToast('Judul, link, dan mata pelajaran wajib diisi!', 'error'); return; }
+            if (!data.mapel) { showToast('Isi mata pelajaran!', 'error'); return; }
             db.ref('capaianPembelajaran/' + id).update(data).then(() => {
                 document.getElementById('m-cp-edit').classList.add('hidden');
                 showToast('CP/ATP diperbarui!');
@@ -8646,7 +8756,7 @@
         }
 
         function hapusCapaianPembelajaran(id) {
-            dlpkConfirm('Hapus dokumen CP/ATP ini?', () => {
+            dlpkConfirm('Hapus isian CP/ATP mata pelajaran ini?', () => {
                 db.ref('capaianPembelajaran/' + id).remove().then(() => showToast('CP/ATP dihapus!', 'info'));
             });
         }
@@ -8654,6 +8764,7 @@
         listenToFirebase('capaianPembelajaran', snap => {
             capaianPembelajaranData = snap.val() || {};
             if (document.getElementById('page-capaian-pembelajaran') && !document.getElementById('page-capaian-pembelajaran').classList.contains('hidden')) renderCapaianPembelajaran();
+            if (document.getElementById('page-journal') && !document.getElementById('page-journal').classList.contains('hidden')) perbaruiPilihanCPJurnal();
         });
 
         // -- Prota / Prosem --
