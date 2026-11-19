@@ -6152,7 +6152,7 @@
       </div>
       <div class="flex gap-3 flex-wrap">
         <div class="page-section-badge px-4 py-2 rounded-xl text-[10px] font-black uppercase tracking-wider" style="background:rgba(0,212,255,0.08);border:1px solid rgba(0,212,255,0.2);color:#00D4FF;"><span style="opacity:.6;">Format</span> PDF</div>
-        <div class="page-section-badge px-4 py-2 rounded-xl text-[10px] font-black uppercase tracking-wider" style="background:rgba(39,174,96,0.08);border:1px solid rgba(39,174,96,0.2);color:#27AE60;">&#9679; 6 Dokumen</div>
+        <div class="page-section-badge px-4 py-2 rounded-xl text-[10px] font-black uppercase tracking-wider" style="background:rgba(39,174,96,0.08);border:1px solid rgba(39,174,96,0.2);color:#27AE60;">&#9679; 8 Dokumen</div>
       </div>
     </div>
   </div>
@@ -6295,6 +6295,38 @@
         </div>
         <button onclick="cetakRapor('pas')" class="w-full py-2.5 rounded-xl font-black text-[10px] uppercase tracking-wider flex items-center justify-center gap-2 border-none cursor-pointer transition-all" style="background:linear-gradient(135deg,#27AE60,#1E8449);color:#fff;box-shadow:0 4px 14px rgba(39,174,96,0.2);" onmouseover="this.style.boxShadow='0 6px 20px rgba(39,174,96,0.4)'" onmouseout="this.style.boxShadow='0 4px 14px rgba(39,174,96,0.2)'">
           <i data-lucide="printer" class="w-3.5 h-3.5"></i> Cetak Rapor PAS
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Group 3: CP/ATP -->
+  <div class="space-y-3">
+    <div class="flex items-center gap-3 px-1">
+      <div class="w-1 h-4 rounded-full" style="background:linear-gradient(to bottom,#14B8A6,#0D9488);"></div>
+      <span class="text-[10px] font-black uppercase tracking-[.2em]" style="color:#14B8A6;">Perangkat Pembelajaran</span>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div class="relative overflow-hidden rounded-2xl p-5 flex flex-col gap-4 transition-all duration-300" style="background:rgba(13,24,41,0.9);border:1px solid rgba(20,184,166,0.15);" onmouseover="this.style.borderColor='rgba(20,184,166,0.4)';this.style.transform='translateY(-2px)'" onmouseout="this.style.borderColor='rgba(20,184,166,0.15)';this.style.transform='none'">
+        <div class="absolute top-0 left-0 right-0 h-px" style="background:linear-gradient(90deg,transparent,rgba(20,184,166,0.5),transparent);"></div>
+        <div class="flex items-center justify-between">
+          <div class="w-10 h-10 rounded-xl flex items-center justify-center" style="background:rgba(20,184,166,0.1);border:1px solid rgba(20,184,166,0.25);color:#14B8A6;"><i data-lucide="target" class="w-5 h-5"></i></div>
+          <span class="text-[8px] font-black uppercase tracking-widest px-2 py-1 rounded-lg" style="background:rgba(20,184,166,0.08);color:rgba(20,184,166,0.7);">PDF</span>
+        </div>
+        <div class="flex-1 space-y-3">
+          <div>
+            <div class="font-black text-sm mb-1" style="color:#E5E7EB;">CP / ATP</div>
+            <div class="text-[10px] leading-relaxed" style="color:#9CA3AF;">Cetak Capaian Pembelajaran dan Alur Tujuan Pembelajaran.</div>
+          </div>
+          <select id="print-cp-mapel" class="modern-input text-xs font-bold"></select>
+          <select id="print-cp-semester" class="modern-input text-xs font-bold">
+            <option value="all">Semester 1 &amp; 2</option>
+            <option value="1">Semester 1</option>
+            <option value="2">Semester 2</option>
+          </select>
+        </div>
+        <button onclick="downloadCPATPPDF()" class="w-full py-2.5 rounded-xl font-black text-[10px] uppercase tracking-wider flex items-center justify-center gap-2 border-none cursor-pointer transition-all" style="background:linear-gradient(135deg,#14B8A6,#0D9488);color:#fff;box-shadow:0 4px 14px rgba(20,184,166,0.2);" onmouseover="this.style.boxShadow='0 6px 20px rgba(20,184,166,0.4)'" onmouseout="this.style.boxShadow='0 4px 14px rgba(20,184,166,0.2)'">
+          <i data-lucide="printer" class="w-3.5 h-3.5"></i> Cetak CP / ATP
         </button>
       </div>
     </div>
@@ -8870,6 +8902,15 @@
             selRapor += students.map(s => `<option value="${s.id}">${s.name} (${s.nisn||'-'})</option>`).join('');
             document.getElementById('print-pts-siswa').innerHTML = selRapor;
             document.getElementById('print-pas-siswa').innerHTML = selRapor;
+
+            const cpMapelSelect = document.getElementById('print-cp-mapel');
+            if (cpMapelSelect) {
+                const cpMapels = [...new Set(Object.values(capaianPembelajaranData).map(item => String(item.mapel || '').trim()).filter(Boolean))]
+                    .sort((a, b) => a.localeCompare(b, 'id'));
+                cpMapelSelect.innerHTML =
+                    `<option value="ALL">- CETAK SEMUA MATA PELAJARAN -</option>` +
+                    cpMapels.map(mapel => `<option value="${escapeTeksCP(mapel)}">${escapeTeksCP(mapel)}</option>`).join('');
+            }
         }
 
         function getPdfHeader(doc, title) {
@@ -8987,6 +9028,73 @@
             });
             addPdfFooter(doc, doc.lastAutoTable.finalY);
             window.open(doc.output('bloburl'), '_blank');
+        }
+
+        function downloadCPATPPDF() {
+            const mapelSelect = document.getElementById('print-cp-mapel');
+            const semester = document.getElementById('print-cp-semester').value;
+            const selectedMapel = mapelSelect.value;
+            const entries = Object.values(capaianPembelajaranData).filter(item =>
+                selectedMapel === 'ALL' || String(item.mapel || '').trim() === selectedMapel
+            );
+
+            if (!entries.length) {
+                showToast('Belum ada data CP/ATP untuk dicetak!', 'info');
+                return;
+            }
+
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF('p', 'mm', 'a4');
+            let firstPage = true;
+
+            entries.forEach(item => {
+                if (!firstPage) doc.addPage();
+                firstPage = false;
+                getPdfHeader(doc, 'CAPAIAN PEMBELAJARAN DAN ALUR TUJUAN PEMBELAJARAN');
+
+                doc.setFontSize(10);
+                doc.setFont('helvetica', 'bold');
+                doc.text(`Mata Pelajaran: ${item.mapel || '-'}`, 20, 50);
+                doc.setFont('helvetica', 'normal');
+                doc.text(`Kelas/Fase: ${item.kelas || '-'}`, 20, 56);
+                doc.text(`Tahun Pelajaran: ${item.tahun || config.sekolah.tahun || '-'}`, 20, 62);
+
+                const tableBody = [];
+                const showSemester1 = semester === 'all' || semester === '1';
+                const showSemester2 = semester === 'all' || semester === '2';
+
+                if (showSemester1) {
+                    daftarButirCP(item.semester1).forEach((text, index) => {
+                        tableBody.push([`${index + 1}`, 'Semester 1', text]);
+                    });
+                }
+                if (showSemester2) {
+                    daftarButirCP(item.semester2).forEach((text, index) => {
+                        tableBody.push([`${index + 1}`, 'Semester 2', text]);
+                    });
+                }
+
+                if (!tableBody.length) {
+                    tableBody.push(['-', semester === 'all' ? 'Semester 1 & 2' : `Semester ${semester}`, 'Belum diisi']);
+                }
+
+                doc.autoTable({
+                    head: [['No', 'Semester', 'Capaian Pembelajaran / ATP']],
+                    body: tableBody,
+                    startY: 68,
+                    styles: { fontSize: 8, cellPadding: 3, overflow: 'linebreak', textColor: [23, 32, 51] },
+                    headStyles: { fillColor: [13, 148, 136], textColor: [255, 255, 255], fontStyle: 'bold' },
+                    columnStyles: { 0: { cellWidth: 12, halign: 'center' }, 1: { cellWidth: 28 }, 2: { cellWidth: 135 } },
+                    alternateRowStyles: { fillColor: [240, 253, 250] },
+                    margin: { left: 20, right: 20 }
+                });
+
+                addPdfFooter(doc, doc.lastAutoTable.finalY, 'general');
+            });
+
+            const mapelName = selectedMapel === 'ALL' ? 'Semua-Mapel' : selectedMapel;
+            doc.save(`CP_ATP_${mapelName.replace(/[^\w]+/g, '_')}_${semester === 'all' ? 'Semua-Semester' : `Semester-${semester}`}.pdf`);
+            showToast('CP/ATP berhasil diunduh!');
         }
 
         function downloadSchedulePDF() {
