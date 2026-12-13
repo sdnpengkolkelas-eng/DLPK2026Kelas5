@@ -5376,7 +5376,7 @@
         <div style="padding:12px 10px;border-top:1px solid rgba(165,200,255,0.16);background:linear-gradient(180deg,rgba(255,255,255,0.01),rgba(13,36,68,0.18));">
             <div style="display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;background:linear-gradient(135deg,rgba(59,130,246,0.16),rgba(14,165,233,0.09));border:1px solid rgba(147,197,253,0.22);margin-bottom:8px;box-shadow:inset 0 1px 0 rgba(255,255,255,0.05);">
                 <div style="position:relative;flex-shrink:0;">
-                    <div style="width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,rgba(125,211,252,0.16),rgba(59,130,246,0.10));border:1px solid rgba(147,197,253,0.28);display:flex;align-items:center;justify-content:center;">
+                    <div id="side-guru-avatar" style="width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,rgba(125,211,252,0.16),rgba(59,130,246,0.10));border:1px solid rgba(147,197,253,0.28);display:flex;align-items:center;justify-content:center;overflow:hidden;">
                         <i data-lucide="user" style="width:15px;height:15px;color:#ffffff;"></i>
                     </div>
                     <div style="position:absolute;bottom:-1px;right:-1px;width:9px;height:9px;background:#34d399;border:2px solid #0b1d36;border-radius:50%;"></div>
@@ -5418,7 +5418,7 @@
                     <span id="header-identity-guru" class="text-[8px] font-bold text-[var(--text-muted)] uppercase tracking-[0.1em] mt-0.5">...</span>
                 </div>
                 <div class="h-8 w-[1px] bg-[var(--border)] hidden sm:block"></div>
-                <div class="w-9 h-9 bg-[var(--primary)] rounded-xl flex items-center justify-center text-white shadow-lg transition-all">
+                <div id="header-guru-avatar" class="bg-[var(--primary)] flex items-center justify-center text-white shadow-lg transition-all overflow-hidden" style="width:48px;height:48px;border-radius:10px;">
                     <i data-lucide="user-check" class="w-[18px] h-[18px]"></i>
                 </div>
             </div>
@@ -7297,6 +7297,12 @@
             // Avatar di dashboard
             const avatar = document.getElementById('dash-guru-avatar');
             if (avatar) avatar.innerHTML = `<img src="${b64}" style="width:100%;height:100%;object-fit:cover;border-radius:50%;">`;
+            // Foto pada info pengguna di sidebar
+            const sideAvatar = document.getElementById('side-guru-avatar');
+            if (sideAvatar) sideAvatar.innerHTML = `<img src="${b64}" alt="Foto guru" style="width:100%;height:100%;object-fit:cover;border-radius:50%;">`;
+            // Foto pada ikon profil header kanan atas
+            const headerAvatar = document.getElementById('header-guru-avatar');
+            if (headerAvatar) headerAvatar.innerHTML = `<img src="${b64}" alt="Foto guru" style="width:100%;height:100%;object-fit:cover;border-radius:8px;">`;
         }
 
         function saveSettings() {
