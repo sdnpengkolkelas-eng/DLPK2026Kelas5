@@ -211,6 +211,35 @@
 
         /* Responsive Tables */
         .modern-table { width: 100%; border-collapse: separate; border-spacing: 0; }
+        .semester-switcher {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            padding: 0.3rem;
+            border: 1px solid rgba(0, 107, 143, 0.18);
+            border-radius: 0.9rem;
+            background: rgba(15, 23, 42, 0.06);
+        }
+        .semester-tab {
+            padding: 0.55rem 0.9rem;
+            border: 0;
+            border-radius: 0.65rem;
+            background: transparent;
+            color: var(--text-muted);
+            font-size: 0.7rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+        }
+        .semester-tab.active {
+            background: #006B8F;
+            color: #FFFFFF;
+            box-shadow: 0 3px 10px rgba(0, 107, 143, 0.18);
+        }
+        .semester-tab:focus-visible {
+            outline: 2px solid #00A3D9;
+            outline-offset: 2px;
+        }
         .modern-table th { 
             background: rgba(0,212,255,0.05);
             font-weight: 700; 
@@ -1871,6 +1900,77 @@
             font-weight: 900;
             letter-spacing: 0.12em;
             text-shadow: 0 1px 0 rgba(255,255,255,0.8);
+        }
+        #page-print .grid > div {
+            min-height: 276px;
+            padding: 1.25rem;
+            gap: 1.1rem;
+            background: linear-gradient(155deg, rgba(15,23,42,0.96), rgba(11,18,32,0.94)) !important;
+            border: 1px solid rgba(148,163,184,0.16) !important;
+            border-radius: 1.25rem;
+            box-shadow: 0 8px 24px rgba(2,8,23,0.16);
+            transform: none !important;
+            transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+        #page-print .grid > div:hover {
+            border-color: rgba(0,212,255,0.42) !important;
+            box-shadow: 0 14px 30px rgba(2,8,23,0.24), 0 0 0 1px rgba(0,212,255,0.08);
+            transform: translateY(-3px) !important;
+        }
+        #page-print .grid > div > .absolute { display: none; }
+        #page-print .grid > div > .flex.items-center.justify-between > div:first-child {
+            background: rgba(0,212,255,0.1) !important;
+            border: 1px solid rgba(0,212,255,0.22) !important;
+            color: #00D4FF !important;
+        }
+        #page-print .grid > div .modern-input {
+            width: 100%;
+            min-height: 42px;
+        }
+        #page-print .print-select-label {
+            display: block;
+            margin-bottom: 0.35rem;
+            color: #9CA3AF;
+            font-size: 0.62rem;
+            font-weight: 800;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+        #page-print .print-semester-control {
+            min-width: min(100%, 220px);
+            padding: 0.75rem;
+            border: 1px solid rgba(0,212,255,0.16);
+            border-radius: 1rem;
+            background: rgba(15,23,42,0.64);
+        }
+        #page-print .print-semester-control .modern-input { min-width: 180px; }
+        #page-print .grid > div > button {
+            min-height: 42px;
+            background: linear-gradient(135deg,#006B8F,#0C7FA3) !important;
+            color: #FFFFFF !important;
+            box-shadow: none !important;
+            border: 1px solid rgba(0,212,255,0.18) !important;
+        }
+        #page-print .grid > div > button:hover {
+            background: linear-gradient(135deg,#0C7FA3,#155E75) !important;
+            box-shadow: 0 6px 16px rgba(0,107,143,0.24) !important;
+        }
+        html[data-theme="light"] #page-print .grid > div {
+            background: linear-gradient(155deg,#FFFFFF,#F8FBFD) !important;
+            border-color: #D7E4EA !important;
+            box-shadow: 0 8px 22px rgba(15,23,42,0.06);
+        }
+        html[data-theme="light"] #page-print .grid > div:hover {
+            border-color: #74BBD0 !important;
+            box-shadow: 0 12px 26px rgba(15,23,42,0.1);
+            transform: translateY(-3px) !important;
+        }
+        html[data-theme="light"] #page-print .print-semester-control {
+            background: #FFFFFF;
+            border-color: #D7E4EA;
+        }
+        html[data-theme="light"] #page-print .print-select-label {
+            color: #475569;
         }
         html[data-theme="light"] #page-journal > div:first-child,
         html[data-theme="light"] #page-journal > div:first-child > div,
@@ -5649,6 +5749,12 @@
                         </div>
                     </div>
                 </div>
+                <div class="flex justify-end" aria-label="Pilih semester nilai">
+                    <div id="grade-semester-tabs" class="semester-switcher" role="group" aria-label="Semester nilai">
+                        <button type="button" class="semester-tab active" aria-pressed="true" data-semester="semester1" onclick="setGradeSemester('semester1')">Semester 1</button>
+                        <button type="button" class="semester-tab" aria-pressed="false" data-semester="semester2" onclick="setGradeSemester('semester2')">Semester 2</button>
+                    </div>
+                </div>
                 <div class="glass-card p-5 md:p-6">
                     <div class="flex flex-col gap-4">
                         <div>
@@ -5762,6 +5868,12 @@
 
                 <!-- Bahan ajar grid -->
                 <div class="document-frame-content">
+                    <div class="flex justify-end mb-4" aria-label="Pilih semester bahan ajar">
+                        <div id="bahan-ajar-semester-tabs" class="semester-switcher" role="group" aria-label="Semester bahan ajar">
+                            <button type="button" class="semester-tab active" aria-pressed="true" data-semester="semester1" onclick="setBahanAjarSemester('semester1')">Semester 1</button>
+                            <button type="button" class="semester-tab" aria-pressed="false" data-semester="semester2" onclick="setBahanAjarSemester('semester2')">Semester 2</button>
+                        </div>
+                    </div>
                     <div id="ba-grid" class="grid grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4"></div>
                     <div class="document-frame-note">Kelola dan buka dokumen bahan ajar per mata pelajaran.</div>
                 </div>
@@ -5945,6 +6057,12 @@
                     </div>
                 </div>
                 <div class="document-frame-content">
+                    <div class="flex justify-end mb-4" aria-label="Pilih semester CP/ATP">
+                        <div id="cp-semester-tabs" class="semester-switcher" role="group" aria-label="Semester CP/ATP">
+                            <button type="button" class="semester-tab active" aria-pressed="true" data-semester="semester1" onclick="setCapaianPembelajaranSemester('semester1')">Semester 1</button>
+                            <button type="button" class="semester-tab" aria-pressed="false" data-semester="semester2" onclick="setCapaianPembelajaranSemester('semester2')">Semester 2</button>
+                        </div>
+                    </div>
                     <div id="cp-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
                     <div class="document-frame-note">Isi satu CP/ATP per baris pada semester yang sesuai; setiap butir dapat dipilih di Jurnal Harian.</div>
                 </div>
@@ -6186,7 +6304,7 @@
       <div class="w-1 h-4 rounded-full" style="background:linear-gradient(to bottom,#00D4FF,#3B82F6);"></div>
       <span class="text-[10px] font-black uppercase tracking-[.2em]" style="color:#00D4FF;">Data Kelas</span>
     </div>
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+    <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
 
       <!-- 1 -->
       <div class="relative overflow-hidden rounded-2xl p-5 flex flex-col gap-4 transition-all duration-300" style="background:rgba(13,24,41,0.9);border:1px solid rgba(0,212,255,0.12);" onmouseover="this.style.borderColor='rgba(0,212,255,0.35)';this.style.transform='translateY(-2px)'" onmouseout="this.style.borderColor='rgba(0,212,255,0.12)';this.style.transform='none'">
@@ -6214,6 +6332,7 @@
         <div class="flex-1">
           <div class="font-black text-sm mb-1" style="color:#E5E7EB;">Laporan Presensi</div>
           <div class="text-[10px] leading-relaxed mb-3" style="color:#9CA3AF;">Rekap kehadiran siswa per bulan dalam format resmi.</div>
+          <label for="print-month-absen" class="print-select-label">Pilih Bulan</label>
           <select id="print-month-absen" class="modern-input text-xs font-bold"></select>
         </div>
         <button onclick="downloadAbsenPDFByMonth()" class="w-full py-2.5 rounded-xl font-black text-[10px] uppercase tracking-wider flex items-center justify-center gap-2 border-none cursor-pointer transition-all" style="background:linear-gradient(135deg,#00D4FF,#3B82F6);color:#0B1220;box-shadow:0 4px 14px rgba(0,212,255,0.2);" onmouseover="this.style.boxShadow='0 6px 20px rgba(0,212,255,0.4)'" onmouseout="this.style.boxShadow='0 4px 14px rgba(0,212,255,0.2)'">
@@ -6231,6 +6350,7 @@
         <div class="flex-1">
           <div class="font-black text-sm mb-1" style="color:#E5E7EB;">Jurnal Harian</div>
           <div class="text-[10px] leading-relaxed mb-3" style="color:#9CA3AF;">Catatan kegiatan belajar mengajar per bulan.</div>
+          <label for="print-month-jurnal" class="print-select-label">Pilih Bulan</label>
           <select id="print-month-jurnal" class="modern-input text-xs font-bold"></select>
         </div>
         <button onclick="downloadJournalPDFByMonth()" class="w-full py-2.5 rounded-xl font-black text-[10px] uppercase tracking-wider flex items-center justify-center gap-2 border-none cursor-pointer transition-all" style="background:linear-gradient(135deg,#00D4FF,#3B82F6);color:#0B1220;box-shadow:0 4px 14px rgba(0,212,255,0.2);" onmouseover="this.style.boxShadow='0 6px 20px rgba(0,212,255,0.4)'" onmouseout="this.style.boxShadow='0 4px 14px rgba(0,212,255,0.2)'">
@@ -6258,11 +6378,20 @@
 
   <!-- Group 2: Penilaian & Rapor -->
   <div class="space-y-3">
-    <div class="flex items-center gap-3 px-1">
-      <div class="w-1 h-4 rounded-full" style="background:linear-gradient(to bottom,#F39C12,#E67E22);"></div>
-      <span class="text-[10px] font-black uppercase tracking-[.2em]" style="color:#F39C12;">Penilaian &amp; Rapor</span>
+    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 px-1">
+      <div class="flex items-center gap-3">
+        <div class="w-1 h-4 rounded-full" style="background:linear-gradient(to bottom,#F39C12,#E67E22);"></div>
+        <span class="text-[10px] font-black uppercase tracking-[.2em]" style="color:#F39C12;">Penilaian &amp; Rapor</span>
+      </div>
+      <div class="print-semester-control flex flex-col sm:flex-row sm:items-center gap-2">
+        <label for="print-grade-semester" class="print-select-label mb-0">Semester Rapor</label>
+        <select id="print-grade-semester" class="modern-input text-xs font-bold" onchange="setPrintGradeSemester(this.value)">
+          <option value="semester1">Semester 1</option>
+          <option value="semester2">Semester 2</option>
+        </select>
+      </div>
     </div>
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+    <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
 
       <!-- 4 -->
       <div class="relative overflow-hidden rounded-2xl p-5 flex flex-col gap-4 transition-all duration-300" style="background:rgba(13,24,41,0.9);border:1px solid rgba(243,156,18,0.15);" onmouseover="this.style.borderColor='rgba(243,156,18,0.4)';this.style.transform='translateY(-2px)'" onmouseout="this.style.borderColor='rgba(243,156,18,0.15)';this.style.transform='none'">
@@ -6274,6 +6403,7 @@
         <div class="flex-1">
           <div class="font-black text-sm mb-1" style="color:#E5E7EB;">Rekapitulasi Nilai</div>
           <div class="text-[10px] leading-relaxed mb-3" style="color:#9CA3AF;">Nilai per mata pelajaran dalam format laporan resmi.</div>
+          <label for="print-mapel-select" class="print-select-label">Mata Pelajaran</label>
           <select id="print-mapel-select" class="modern-input text-xs font-bold"></select>
         </div>
         <button onclick="downloadSingleGradePDF()" class="w-full py-2.5 rounded-xl font-black text-[10px] uppercase tracking-wider flex items-center justify-center gap-2 border-none cursor-pointer transition-all" style="background:linear-gradient(135deg,#F39C12,#E67E22);color:#fff;box-shadow:0 4px 14px rgba(243,156,18,0.2);" onmouseover="this.style.boxShadow='0 6px 20px rgba(243,156,18,0.4)'" onmouseout="this.style.boxShadow='0 4px 14px rgba(243,156,18,0.2)'">
@@ -6294,6 +6424,7 @@
         <div class="flex-1">
           <div class="font-black text-sm mb-1" style="color:#E5E7EB;">Rapor PTS</div>
           <div class="text-[10px] leading-relaxed mb-3" style="color:#9CA3AF;">Laporan Penilaian Tengah Semester per siswa.</div>
+          <label for="print-pts-siswa" class="print-select-label">Pilih Siswa</label>
           <select id="print-pts-siswa" class="modern-input text-xs font-bold"></select>
         </div>
         <button onclick="cetakRapor('pts')" class="w-full py-2.5 rounded-xl font-black text-[10px] uppercase tracking-wider flex items-center justify-center gap-2 border-none cursor-pointer transition-all" style="background:linear-gradient(135deg,#A855F7,#7C3AED);color:#fff;box-shadow:0 4px 14px rgba(168,85,247,0.2);" onmouseover="this.style.boxShadow='0 6px 20px rgba(168,85,247,0.4)'" onmouseout="this.style.boxShadow='0 4px 14px rgba(168,85,247,0.2)'">
@@ -6314,6 +6445,7 @@
         <div class="flex-1">
           <div class="font-black text-sm mb-1" style="color:#E5E7EB;">Rapor PAS</div>
           <div class="text-[10px] leading-relaxed mb-3" style="color:#9CA3AF;">Laporan Penilaian Akhir Semester per siswa.</div>
+          <label for="print-pas-siswa" class="print-select-label">Pilih Siswa</label>
           <select id="print-pas-siswa" class="modern-input text-xs font-bold"></select>
         </div>
         <button onclick="cetakRapor('pas')" class="w-full py-2.5 rounded-xl font-black text-[10px] uppercase tracking-wider flex items-center justify-center gap-2 border-none cursor-pointer transition-all" style="background:linear-gradient(135deg,#27AE60,#1E8449);color:#fff;box-shadow:0 4px 14px rgba(39,174,96,0.2);" onmouseover="this.style.boxShadow='0 6px 20px rgba(39,174,96,0.4)'" onmouseout="this.style.boxShadow='0 4px 14px rgba(39,174,96,0.2)'">
@@ -6329,7 +6461,7 @@
       <div class="w-1 h-4 rounded-full" style="background:linear-gradient(to bottom,#14B8A6,#0D9488);"></div>
       <span class="text-[10px] font-black uppercase tracking-[.2em]" style="color:#14B8A6;">Perangkat Pembelajaran</span>
     </div>
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+    <div class="grid grid-cols-1 max-w-2xl gap-4">
       <div class="relative overflow-hidden rounded-2xl p-5 flex flex-col gap-4 transition-all duration-300" style="background:rgba(13,24,41,0.9);border:1px solid rgba(20,184,166,0.15);" onmouseover="this.style.borderColor='rgba(20,184,166,0.4)';this.style.transform='translateY(-2px)'" onmouseout="this.style.borderColor='rgba(20,184,166,0.15)';this.style.transform='none'">
         <div class="absolute top-0 left-0 right-0 h-px" style="background:linear-gradient(90deg,transparent,rgba(20,184,166,0.5),transparent);"></div>
         <div class="flex items-center justify-between">
@@ -6341,7 +6473,9 @@
             <div class="font-black text-sm mb-1" style="color:#E5E7EB;">CP / ATP</div>
             <div class="text-[10px] leading-relaxed" style="color:#9CA3AF;">Cetak Capaian Pembelajaran dan Alur Tujuan Pembelajaran.</div>
           </div>
+          <label for="print-cp-mapel" class="print-select-label">Mata Pelajaran</label>
           <select id="print-cp-mapel" class="modern-input text-xs font-bold"></select>
+          <label for="print-cp-semester" class="print-select-label">Semester CP / ATP</label>
           <select id="print-cp-semester" class="modern-input text-xs font-bold">
             <option value="all">Semester 1 &amp; 2</option>
             <option value="1">Semester 1</option>
@@ -6752,6 +6886,8 @@
         let students = [];
         let attendanceData = {};
         let gradesData = {};
+        let gradesSemester2Data = {};
+        let activeGradeSemester = 'semester1';
         let journalData = {};
         let currentJournalDate = new Date();
         let attendanceWriteTimer = null;
@@ -7013,6 +7149,11 @@
 
             listenToFirebase('grades', (snapshot) => {
                 gradesData = snapshot.val() || {};
+                if (document.getElementById('page-grades').classList.contains('hidden') === false) renderNilai();
+            });
+
+            listenToFirebase('gradesBySemester/semester2', (snapshot) => {
+                gradesSemester2Data = snapshot.val() || {};
                 if (document.getElementById('page-grades').classList.contains('hidden') === false) renderNilai();
             });
 
@@ -7951,7 +8092,7 @@
             const workbook = XLSX.utils.book_new();
             XLSX.utils.book_append_sheet(workbook, worksheet, 'Nilai');
             const filenameSubject = subject.replace(/[^\w-]+/g, '_');
-            XLSX.writeFile(workbook, `Format_Nilai_${filenameSubject}.xlsx`);
+            XLSX.writeFile(workbook, `Format_Nilai_${filenameSubject}_${activeGradeSemester}.xlsx`);
         }
 
         function normalizeGradeImportValue(value) {
@@ -7962,6 +8103,7 @@
             const input = document.getElementById('grade-import-file');
             const file = input.files && input.files[0];
             const subject = document.getElementById('grade-import-subject').value;
+            const importSemester = activeGradeSemester;
             if (!file) {
                 showToast('Pilih file Excel yang akan diimpor.', 'error');
                 return;
@@ -8073,15 +8215,19 @@
 
             resetGradeImportFile();
             dlpkConfirm(
-                `Impor ${scoreCount} nilai untuk ${importedStudents.size} siswa ke ${subject}?`,
+                `Impor ${scoreCount} nilai untuk ${importedStudents.size} siswa ke ${subject} (${importSemester === 'semester1' ? 'Semester 1' : 'Semester 2'})?`,
                 async () => {
                     const button = document.getElementById('grade-import-submit');
                     button.disabled = true;
                     try {
-                        await db.ref(`grades/${subject}`).update(updates);
-                        if (!gradesData[subject]) gradesData[subject] = {};
+                        const destination = importSemester === 'semester1'
+                            ? `grades/${subject}`
+                            : `gradesBySemester/semester2/${subject}`;
+                        await db.ref(destination).update(updates);
+                        const semesterGrades = importSemester === 'semester1' ? gradesData : gradesSemester2Data;
+                        if (!semesterGrades[subject]) semesterGrades[subject] = {};
                         changesByStudent.forEach((changes, studentName) => {
-                            gradesData[subject][studentName] = { ...(gradesData[subject][studentName] || {}), ...changes };
+                            semesterGrades[subject][studentName] = { ...(semesterGrades[subject][studentName] || {}), ...changes };
                         });
                         renderNilai();
                         showToast(`${scoreCount} nilai dari Excel berhasil disimpan.`);
@@ -8098,7 +8244,31 @@
         }
 
         function saveNilai(sub, studentName, type, val) {
-            db.ref(`grades/${sub}/${studentName}/${type}`).set(val);
+            const path = activeGradeSemester === 'semester1'
+                ? `grades/${sub}/${studentName}/${type}`
+                : `gradesBySemester/semester2/${sub}/${studentName}/${type}`;
+            db.ref(path).set(val);
+        }
+
+        function getActiveGradeData() {
+            return activeGradeSemester === 'semester1' ? gradesData : gradesSemester2Data;
+        }
+
+        function setGradeSemester(semester) {
+            if (semester !== 'semester1' && semester !== 'semester2') return;
+            activeGradeSemester = semester;
+            updateSemesterTabState('grade-semester-tabs', semester);
+            renderNilai();
+        }
+
+        function updateSemesterTabState(groupId, activeSemester) {
+            const group = document.getElementById(groupId);
+            if (!group) return;
+            group.querySelectorAll('[data-semester]').forEach(button => {
+                const selected = button.dataset.semester === activeSemester;
+                button.classList.toggle('active', selected);
+                button.setAttribute('aria-pressed', String(selected));
+            });
         }
 
         function calculateNA(s_grades, phs) {
@@ -8113,10 +8283,12 @@
         function renderNilai() {
             const container = document.getElementById('grade-modules');
             const isLight = document.documentElement.dataset.theme === 'light';
+            const semesterGrades = getActiveGradeData();
             const subjectSelect = document.getElementById('grade-import-subject');
             const selectedSubject = subjectSelect.value;
             subjectSelect.innerHTML = subjects.map(subject => `<option value="${subject}">${subject}</option>`).join('');
             if (subjects.includes(selectedSubject)) subjectSelect.value = selectedSubject;
+            updateSemesterTabState('grade-semester-tabs', activeGradeSemester);
             container.innerHTML = '';
             subjects.forEach(sub => {
                 const cfg = gradeConfigs[sub] || { ph: ['PH 1'] };
@@ -8141,7 +8313,7 @@
                 th += `<th style="text-align:center;background:${accentAltBg};color:${accentAltText};font-weight:900;font-size:9px;padding:10px 8px;border-bottom:1px solid ${isLight ? '#D5E9F6' : 'rgba(59,130,246,0.3)'};">NA</th>`;
 
                 let trs = students.map((s, sIdx) => {
-                    let s_grades = (gradesData[sub] && gradesData[sub][s.name]) ? gradesData[sub][s.name] : {};
+                    let s_grades = (semesterGrades[sub] && semesterGrades[sub][s.name]) ? semesterGrades[sub][s.name] : {};
                     let na = calculateNA(s_grades, cfg.ph);
                     const naColor = na >= 90 ? '#0F9F6E' : na >= 75 ? '#2563EB' : na >= 60 ? '#B45309' : '#DC2626';
                     const rowBg = sIdx % 2 === 0 ? rowBgA : rowBgB;
@@ -8614,13 +8786,21 @@
 
         // -- BAHAN AJAR --
         let bahanAjarData = {};
+        let activeBahanAjarSemester = 'semester1';
+
+        function setBahanAjarSemester(semester) {
+            if (semester !== 'semester1' && semester !== 'semester2') return;
+            activeBahanAjarSemester = semester;
+            updateSemesterTabState('bahan-ajar-semester-tabs', semester);
+            renderBahanAjar();
+        }
 
         function bukaModalUploadBA() {
             document.getElementById('ba-form-url').value = '';
             document.getElementById('ba-form-judul').value = '';
             document.getElementById('ba-form-mapel').value = '';
             document.getElementById('ba-form-kelas').value = '';
-            document.getElementById('ba-form-semester').value = 'Semester 1';
+            document.getElementById('ba-form-semester').value = activeBahanAjarSemester === 'semester1' ? 'Semester 1' : 'Semester 2';
             document.getElementById('m-ba-upload').classList.remove('hidden');
             lucide.createIcons();
         }
@@ -8654,10 +8834,13 @@
             const grid = document.getElementById('ba-grid');
             if (!grid) return;
             const items = Object.entries(bahanAjarData)
+                .filter(([, item]) => String(item.semester || 'semester1').toLowerCase().replace(/[\s_-]/g, '') === activeBahanAjarSemester)
                 .sort(([,a],[,b]) => (b.tanggal||'').localeCompare(a.tanggal||''));
+            updateSemesterTabState('bahan-ajar-semester-tabs', activeBahanAjarSemester);
 
             if (!items.length) {
-                grid.innerHTML = `<div class="col-span-3 text-center py-16" style="color:rgba(255,255,255,0.15);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;">Belum ada bahan ajar  klik Upload untuk menambahkan</div>`;
+                const semesterLabel = activeBahanAjarSemester === 'semester1' ? 'Semester 1' : 'Semester 2';
+                grid.innerHTML = `<div class="col-span-full text-center py-16" style="color:var(--text-muted);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;">Belum ada bahan ajar untuk ${semesterLabel}</div>`;
                 return;
             }
 
@@ -8873,6 +9056,14 @@
 
         // -- CAPAIAN PEMBELAJARAN --
         let capaianPembelajaranData = {};
+        let activeCPSemester = 'semester1';
+
+        function setCapaianPembelajaranSemester(semester) {
+            if (semester !== 'semester1' && semester !== 'semester2') return;
+            activeCPSemester = semester;
+            updateSemesterTabState('cp-semester-tabs', semester);
+            renderCapaianPembelajaran();
+        }
 
         function bukaModalUploadCP() {
             ['cp-form-mapel', 'cp-form-kelas', 'cp-form-tahun', 'cp-form-semester1', 'cp-form-semester2'].forEach(id => {
@@ -8923,6 +9114,7 @@
         function renderCapaianPembelajaran() {
             const grid = document.getElementById('cp-grid');
             if (!grid) return;
+            updateSemesterTabState('cp-semester-tabs', activeCPSemester);
             const items = Object.entries(capaianPembelajaranData).sort(([, a], [, b]) => (b.tanggal || '').localeCompare(a.tanggal || ''));
             if (!items.length) {
                 grid.innerHTML = `<div class="col-span-3 text-center py-16" style="color:#475569;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;">Belum ada isian CP/ATP - klik Tambah CP/ATP untuk mengisi</div>`;
@@ -8952,7 +9144,7 @@
                         </div>
                     </div>
                     ${legacyNote}
-                    <div class="space-y-3">${semesterPanel(1, v.semester1)}${semesterPanel(2, v.semester2)}</div>
+                    <div class="space-y-3">${semesterPanel(activeCPSemester === 'semester1' ? 1 : 2, v[activeCPSemester])}</div>
                 </article>`;
             }).join('');
             lucide.createIcons();
@@ -9093,11 +9285,18 @@
             if (document.getElementById('page-prota-prosem') && !document.getElementById('page-prota-prosem').classList.contains('hidden')) renderProtaProsem();
         });
 
-                function populatePrintMenu() {
+        function setPrintGradeSemester(semester) {
+            if (semester !== 'semester1' && semester !== 'semester2') return;
+            activeGradeSemester = semester;
+            updateSemesterTabState('grade-semester-tabs', semester);
+        }
+
+        function populatePrintMenu() {
             const months = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
             document.getElementById('print-month-absen').innerHTML = months.map((m, i) => `<option value="${i}">${m}</option>`).join('');
             document.getElementById('print-month-jurnal').innerHTML = months.map((m, i) => `<option value="${i}">${m}</option>`).join('');
             document.getElementById('print-mapel-select').innerHTML = subjects.map(s => `<option value="${s}">${s}</option>`).join('');
+            document.getElementById('print-grade-semester').value = activeGradeSemester;
             
             let selRapor = `<option value="ALL">- CETAK SEMUA SISWA (MASSAL) -</option>`;
             selRapor += students.map(s => `<option value="${s.id}">${s.name} (${s.nisn||'-'})</option>`).join('');
@@ -9467,12 +9666,13 @@
             const sub = document.getElementById('print-mapel-select').value;
             const { jsPDF } = window.jspdf; 
             const doc = new jsPDF('p', 'mm', 'a4');
-            getPdfHeader(doc, `REKAPITULASI NILAI: ${sub.toUpperCase()}`);
+            const semesterLabel = activeGradeSemester === 'semester1' ? 'SEMESTER 1' : 'SEMESTER 2';
+            getPdfHeader(doc, `REKAPITULASI NILAI: ${sub.toUpperCase()} - ${semesterLabel}`);
             
             const cfg = gradeConfigs[sub] || { ph: ['PH 1'] };
             const headRow = ['Nama Siswa', ...cfg.ph, 'PTS', 'PAS', 'NA'];
             const bodyData = students.map(s => {
-                let sg = gradesData[sub]?.[s.name] || {};
+                let sg = getActiveGradeData()[sub]?.[s.name] || {};
                 return [s.name, ...cfg.ph.map((_, i) => sg['ph'+i] || 0), sg.pts || 0, sg.pas || 0, calculateNA(sg, cfg.ph)];
             });
 
@@ -9497,7 +9697,10 @@
 
             const { jsPDF } = window.jspdf; 
             const doc = new jsPDF('p', 'mm', 'a4');
-            const titleStr = tipe === 'pts' ? "LAPORAN PENILAIAN TENGAH SEMESTER (PTS)" : "LAPORAN PENILAIAN AKHIR SEMESTER (PAS)";
+            const semesterLabel = activeGradeSemester === 'semester1' ? 'Semester 1' : 'Semester 2';
+            const titleStr = tipe === 'pts'
+                ? `LAPORAN PENILAIAN TENGAH SEMESTER (PTS) - ${semesterLabel.toUpperCase()}`
+                : `LAPORAN PENILAIAN AKHIR SEMESTER (PAS) - ${semesterLabel.toUpperCase()}`;
 
             targetStudents.forEach((s, index) => {
                 if (index > 0) doc.addPage();
@@ -9506,11 +9709,11 @@
                 doc.setFontSize(10); doc.setFont("helvetica", "normal");
                 let bioY = 50;
                 const displayKelas = config.guru.kelas.toLowerCase().includes('kelas') ? config.guru.kelas : `Kelas ${config.guru.kelas}`;
-                const bio = [["Nama Peserta Didik", `: ${s.name}`], ["NISN / NI", `: ${s.nisn||'-'} / ${s.ni||'-'}`], ["Kelas / Semester", `: ${displayKelas} / ${tipe.toUpperCase()}`]];
+                const bio = [["Nama Peserta Didik", `: ${s.name}`], ["NISN / NI", `: ${s.nisn||'-'} / ${s.ni||'-'}`], ["Kelas / Semester", `: ${displayKelas} / ${semesterLabel} (${tipe.toUpperCase()})`]];
                 bio.forEach(b => { doc.text(b[0], 25, bioY); doc.text(b[1], 65, bioY); bioY += 6; });
                 
                 const tableData = subjects.map((sub, i) => {
-                    let sg = gradesData[sub]?.[s.name] || {};
+                    let sg = getActiveGradeData()[sub]?.[s.name] || {};
                     let val = Number(sg[tipe] || 0);
                     let pred = val >= 90 ? 'A (Sangat Baik)' : (val >= 80 ? 'B (Baik)' : (val >= 70 ? 'C (Cukup)' : 'D (Perlu Bimbingan)'));
                     return [i + 1, sub, val, pred];
