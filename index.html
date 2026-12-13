@@ -23,6 +23,7 @@
     <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.25/jspdf.plugin.autotable.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
     <!-- Tambahan Firebase SDK -->
     <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
     <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
@@ -5648,6 +5649,28 @@
                         </div>
                     </div>
                 </div>
+                <div class="glass-card p-5 md:p-6">
+                    <div class="flex flex-col gap-4">
+                        <div>
+                            <h4 class="text-sm font-black text-[var(--text-main)]">Import Nilai dari Excel</h4>
+                            <p class="mt-1 text-xs text-[var(--text-muted)]">Unduh format untuk satu mata pelajaran, isi nilai siswa, lalu impor kembali. Kolom nilai yang kosong tidak mengubah nilai yang sudah tersimpan.</p>
+                        </div>
+                        <div class="flex flex-col md:flex-row md:items-center gap-3">
+                            <select id="grade-import-subject" class="modern-input text-xs font-bold md:max-w-xs" aria-label="Mata pelajaran untuk impor nilai"></select>
+                            <button type="button" onclick="downloadGradeTemplate()" class="px-4 py-2.5 rounded-xl font-black text-[10px] uppercase tracking-wider border-none cursor-pointer text-white" style="background:linear-gradient(135deg,#0F9F6E,#159A5B);">
+                                <i data-lucide="download" class="w-3.5 h-3.5 inline mr-1"></i> Unduh Format Excel
+                            </button>
+                            <input id="grade-import-file" type="file" accept=".xlsx,.xls" class="hidden" onchange="updateGradeImportFileLabel(this)">
+                            <button type="button" onclick="document.getElementById('grade-import-file').click()" class="px-4 py-2.5 rounded-xl font-black text-[10px] uppercase tracking-wider border cursor-pointer" style="background:var(--surface2);color:var(--text-main);border-color:var(--border);">
+                                <i data-lucide="paperclip" class="w-3.5 h-3.5 inline mr-1"></i> Pilih File Excel
+                            </button>
+                            <span id="grade-import-file-label" class="text-xs text-[var(--text-muted)]">Belum ada file dipilih</span>
+                            <button type="button" id="grade-import-submit" onclick="importGradesFromExcel()" class="px-4 py-2.5 rounded-xl font-black text-[10px] uppercase tracking-wider border-none cursor-pointer text-white" style="background:linear-gradient(135deg,#00A3D9,#2D7FF9);">
+                                <i data-lucide="upload" class="w-3.5 h-3.5 inline mr-1"></i> Import Nilai
+                            </button>
+                        </div>
+                    </div>
+                </div>
                 <div id="grade-modules" class="space-y-12"></div>
             </div>
 
@@ -7900,6 +7923,180 @@
             tbody.appendChild(frag);
         }
 
+        function updateGradeImportFileLabel(input) {
+            const label = document.getElementById('grade-import-file-label');
+            const file = input.files && input.files[0];
+            label.textContent = file ? file.name : 'Belum ada file dipilih';
+        }
+
+        function resetGradeImportFile() {
+            document.getElementById('grade-import-file').value = '';
+            document.getElementById('grade-import-file-label').textContent = 'Belum ada file dipilih';
+        }
+
+        function downloadGradeTemplate() {
+            if (typeof XLSX === 'undefined') {
+                showToast('Fitur Excel belum siap. Muat ulang halaman dan coba lagi.', 'error');
+                return;
+            }
+
+            const subject = document.getElementById('grade-import-subject').value;
+            const cfg = gradeConfigs[subject] || { ph: ['PH 1'] };
+            const rows = [
+                ['NISN', 'Nama Siswa', ...cfg.ph, 'PTS', 'PAS'],
+                ...students.map(student => [String(student.nisn || ''), student.name || '', ...cfg.ph.map(() => ''), '', ''])
+            ];
+            const worksheet = XLSX.utils.aoa_to_sheet(rows);
+            worksheet['!cols'] = [{ wch: 18 }, { wch: 32 }, ...cfg.ph.map(() => ({ wch: 12 })), { wch: 10 }, { wch: 10 }];
+            const workbook = XLSX.utils.book_new();
+            XLSX.utils.book_append_sheet(workbook, worksheet, 'Nilai');
+            const filenameSubject = subject.replace(/[^\w-]+/g, '_');
+            XLSX.writeFile(workbook, `Format_Nilai_${filenameSubject}.xlsx`);
+        }
+
+        function normalizeGradeImportValue(value) {
+            return String(value == null ? '' : value).trim().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, ' ').toUpperCase();
+        }
+
+        async function importGradesFromExcel() {
+            const input = document.getElementById('grade-import-file');
+            const file = input.files && input.files[0];
+            const subject = document.getElementById('grade-import-subject').value;
+            if (!file) {
+                showToast('Pilih file Excel yang akan diimpor.', 'error');
+                return;
+            }
+            if (typeof XLSX === 'undefined') {
+                showToast('Fitur Excel belum siap. Muat ulang halaman dan coba lagi.', 'error');
+                return;
+            }
+
+            let rows;
+            try {
+                const workbook = XLSX.read(await file.arrayBuffer(), { type: 'array' });
+                const firstSheet = workbook.SheetNames[0];
+                if (!firstSheet) throw new Error('Empty workbook');
+                rows = XLSX.utils.sheet_to_json(workbook.Sheets[firstSheet], { header: 1, defval: '', raw: false });
+            } catch (error) {
+                console.error('Gagal membaca file Excel nilai:', error);
+                resetGradeImportFile();
+                showToast('File Excel tidak dapat dibaca. Pastikan file .xlsx atau .xls yang valid.', 'error', 6000);
+                return;
+            }
+
+            const headerIndex = rows.findIndex(row => row.some(cell => normalizeGradeImportValue(cell) === 'NAMA SISWA'));
+            if (headerIndex < 0) {
+                resetGradeImportFile();
+                showToast('Format tidak dikenali. Gunakan template dengan kolom NISN dan Nama Siswa.', 'error', 6000);
+                return;
+            }
+
+            const headers = rows[headerIndex].map(normalizeGradeImportValue);
+            const nameColumn = headers.indexOf('NAMA SISWA');
+            const nisnColumn = headers.indexOf('NISN');
+            const cfg = gradeConfigs[subject] || { ph: ['PH 1'] };
+            const scoreColumns = [
+                ...cfg.ph.map((label, index) => ({ column: headers.indexOf(normalizeGradeImportValue(label)), type: `ph${index}` })),
+                { column: headers.indexOf('PTS'), type: 'pts' },
+                { column: headers.indexOf('PAS'), type: 'pas' }
+            ].filter(item => item.column >= 0);
+
+            if (!scoreColumns.length) {
+                resetGradeImportFile();
+                showToast('Kolom nilai PH, PTS, atau PAS untuk mata pelajaran ini tidak ditemukan.', 'error', 6000);
+                return;
+            }
+
+            const studentsByNisn = new Map();
+            const studentsByName = new Map();
+            students.forEach(student => {
+                const nisn = normalizeGradeImportValue(student.nisn);
+                const name = normalizeGradeImportValue(student.name);
+                if (nisn) studentsByNisn.set(nisn, [...(studentsByNisn.get(nisn) || []), student]);
+                if (name) studentsByName.set(name, [...(studentsByName.get(name) || []), student]);
+            });
+
+            const updates = {};
+            const changesByStudent = new Map();
+            const importedStudents = new Set();
+            const issues = [];
+            let scoreCount = 0;
+            for (let rowIndex = headerIndex + 1; rowIndex < rows.length; rowIndex++) {
+                const row = rows[rowIndex];
+                if (!row.some(cell => String(cell == null ? '' : cell).trim() !== '')) continue;
+
+                const enteredScores = [];
+                let invalidScore = false;
+                scoreColumns.forEach(({ column, type }) => {
+                    const rawValue = row[column];
+                    if (String(rawValue == null ? '' : rawValue).trim() === '') return;
+                    const textValue = String(rawValue).trim().replace(',', '.');
+                    const score = Number(textValue);
+                    if (!Number.isFinite(score) || score < 0 || score > 100) {
+                        invalidScore = true;
+                        return;
+                    }
+                    enteredScores.push({ type, score });
+                });
+                if (!enteredScores.length && !invalidScore) continue;
+
+                const nisn = nisnColumn >= 0 ? normalizeGradeImportValue(row[nisnColumn]) : '';
+                const name = normalizeGradeImportValue(row[nameColumn]);
+                const matches = nisn ? (studentsByNisn.get(nisn) || []) : (studentsByName.get(name) || []);
+                if (invalidScore || matches.length !== 1 || importedStudents.has(matches[0] && matches[0].name)) {
+                    issues.push(rowIndex + 1);
+                    continue;
+                }
+
+                const student = matches[0];
+                importedStudents.add(student.name);
+                const studentChanges = changesByStudent.get(student.name) || {};
+                enteredScores.forEach(({ type, score }) => {
+                    updates[`${student.name}/${type}`] = String(score);
+                    studentChanges[type] = String(score);
+                    scoreCount++;
+                });
+                changesByStudent.set(student.name, studentChanges);
+            }
+
+            if (issues.length) {
+                resetGradeImportFile();
+                const rowsMessage = issues.slice(0, 8).join(', ') + (issues.length > 8 ? ', …' : '');
+                showToast(`Impor dibatalkan. Periksa baris ${rowsMessage}: siswa harus cocok satu kali dan nilai harus 0–100.`, 'error', 7000);
+                return;
+            }
+            if (!scoreCount) {
+                resetGradeImportFile();
+                showToast('Tidak ada nilai yang diisi pada file Excel.', 'info');
+                return;
+            }
+
+            resetGradeImportFile();
+            dlpkConfirm(
+                `Impor ${scoreCount} nilai untuk ${importedStudents.size} siswa ke ${subject}?`,
+                async () => {
+                    const button = document.getElementById('grade-import-submit');
+                    button.disabled = true;
+                    try {
+                        await db.ref(`grades/${subject}`).update(updates);
+                        if (!gradesData[subject]) gradesData[subject] = {};
+                        changesByStudent.forEach((changes, studentName) => {
+                            gradesData[subject][studentName] = { ...(gradesData[subject][studentName] || {}), ...changes };
+                        });
+                        renderNilai();
+                        showToast(`${scoreCount} nilai dari Excel berhasil disimpan.`);
+                    } catch (error) {
+                        console.error('Gagal menyimpan impor nilai Excel:', error);
+                        showToast('Nilai belum tersimpan. Periksa koneksi dan izin Firebase, lalu coba lagi.', 'error', 6000);
+                    } finally {
+                        button.disabled = false;
+                    }
+                },
+                null,
+                { title: 'Konfirmasi Import Nilai', confirmLabel: 'Ya, Import' }
+            );
+        }
+
         function saveNilai(sub, studentName, type, val) {
             db.ref(`grades/${sub}/${studentName}/${type}`).set(val);
         }
@@ -7916,6 +8113,10 @@
         function renderNilai() {
             const container = document.getElementById('grade-modules');
             const isLight = document.documentElement.dataset.theme === 'light';
+            const subjectSelect = document.getElementById('grade-import-subject');
+            const selectedSubject = subjectSelect.value;
+            subjectSelect.innerHTML = subjects.map(subject => `<option value="${subject}">${subject}</option>`).join('');
+            if (subjects.includes(selectedSubject)) subjectSelect.value = selectedSubject;
             container.innerHTML = '';
             subjects.forEach(sub => {
                 const cfg = gradeConfigs[sub] || { ph: ['PH 1'] };
