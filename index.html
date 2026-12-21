@@ -6559,6 +6559,36 @@
 
                     <div class="glass-card p-8 space-y-8 lg:col-span-2">
                         <div class="flex items-center gap-3 pb-4 border-b border-[var(--border)]">
+                            <div class="w-10 h-10 rounded-xl bg-[#F8FAFC] flex items-center justify-center text-[var(--primary)] border border-[var(--border)]"><i data-lucide="layout-grid" class="w-5 h-5"></i></div>
+                            <div>
+                                <h4 class="text-xs font-black text-[var(--text-main)] uppercase tracking-widest">Aplikasi Terkait</h4>
+                                <p class="text-[9px] text-[var(--text-muted)] mt-1">Kelola aplikasi yang tampil di menu samping.</p>
+                            </div>
+                        </div>
+                        <input type="hidden" id="related-app-edit-index" value="-1">
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <div>
+                                <label class="text-[10px] font-black text-[var(--text-muted)] uppercase tracking-widest mb-2 block">Nama aplikasi</label>
+                                <input type="text" id="related-app-label" class="modern-input font-bold text-[var(--text-main)]" placeholder="Contoh: Portal Nilai">
+                            </div>
+                            <div>
+                                <label class="text-[10px] font-black text-[var(--text-muted)] uppercase tracking-widest mb-2 block">Alamat URL</label>
+                                <input type="url" id="related-app-url" class="modern-input font-bold text-[var(--text-main)]" placeholder="https://...">
+                            </div>
+                            <div>
+                                <label class="text-[10px] font-black text-[var(--text-muted)] uppercase tracking-widest mb-2 block">URL ikon (opsional)</label>
+                                <input type="url" id="related-app-icon" class="modern-input font-bold text-[var(--text-main)]" placeholder="https://.../icon.png">
+                            </div>
+                        </div>
+                        <div class="flex flex-wrap gap-3">
+                            <button type="button" onclick="saveRelatedApp()" class="btn-primary px-5 py-3 rounded-xl text-xs font-bold"><i data-lucide="save" class="w-4 h-4 inline mr-1"></i><span id="related-app-save-label">Tambah aplikasi</span></button>
+                            <button type="button" onclick="resetRelatedAppForm()" class="px-5 py-3 rounded-xl text-xs font-bold" style="border:1px solid var(--border);color:var(--text-muted);">Batal</button>
+                        </div>
+                        <div id="related-app-manager-list" class="space-y-2"></div>
+                    </div>
+
+                    <div class="glass-card p-8 space-y-8 lg:col-span-2">
+                        <div class="flex items-center gap-3 pb-4 border-b border-[var(--border)]">
                             <div class="w-10 h-10 rounded-xl bg-[#F8FAFC] flex items-center justify-center text-[var(--primary)] border border-[var(--border)]"><i data-lucide="key" class="w-5 h-5"></i></div>
                             <h4 class="text-xs font-black text-[var(--text-main)] uppercase tracking-widest">Keamanan Akun Firebase</h4>
                         </div>
@@ -7119,6 +7149,7 @@
                 if (c) {
                     config.guru = { ...config.guru, ...c.guru };
                     config.sekolah = { ...config.sekolah, ...c.sekolah };
+                    if (Array.isArray(c.shortcuts)) config.shortcuts = c.shortcuts;
                     updateUIFromConfig();
                     if (c.guru && c.guru.foto) {
                         applyFotoGuru(c.guru.foto);
@@ -7183,6 +7214,18 @@
             if (button) button.setAttribute('aria-expanded', String(!collapsed));
         }
 
+        function escapeHtml(value) {
+            return String(value == null ? '' : value).replace(/[&<>"']/g, char => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+            })[char]);
+        }
+
+        function openRelatedAppByIndex(index) {
+            const item = config.shortcuts && config.shortcuts[index];
+            if (!item) return;
+            openShortcutModal(item.url, item.label);
+        }
+
         function renderDashboardShortcuts() {
             const wrap = document.getElementById('sidebar-related-apps-list');
             if (!wrap) return;
@@ -7198,14 +7241,95 @@
                         const isDisabled = !item.url || item.url === '#';
                         const accent = item.accent || '#00D4FF';
                         const tone = item.tone || 'rgba(0,212,255,0.12)';
-                        const action = isDisabled ? 'showToast(\'Shortcut belum diset\',\'info\')' : `openShortcutModal('${safeUrl.replace(/'/g, "\\'")}', '${safeLabel.replace(/'/g, "\\'")}')`;
+                        const action = isDisabled ? 'showToast(\'Shortcut belum diset\',\'info\')' : `openRelatedAppByIndex(${idx})`;
                         return `<button type="button" onclick="${action}" class="related-app-link" style="${isDisabled ? 'opacity:0.55;' : ''}">
-                            <span class="related-app-link-icon" style="background:${tone};border-color:${accent}66;">${safeIconUrl ? `<img src="${safeIconUrl}" alt="" loading="lazy">` : '<i data-lucide="app-window" class="w-4 h-4"></i>'}</span>
-                            <span class="related-app-link-label">${safeLabel}</span><i data-lucide="arrow-up-right" class="related-app-link-arrow w-3.5 h-3.5"></i>
+                            <span class="related-app-link-icon" style="background:${escapeHtml(tone)};border-color:${escapeHtml(accent)}66;">${safeIconUrl ? `<img src="${escapeHtml(safeIconUrl)}" alt="" loading="lazy">` : '<i data-lucide="app-window" class="w-4 h-4"></i>'}</span>
+                            <span class="related-app-link-label">${escapeHtml(safeLabel)}</span><i data-lucide="arrow-up-right" class="related-app-link-arrow w-3.5 h-3.5"></i>
                         </button>`;
                     }).join('')}
             `;
+            renderRelatedAppManager();
             lucide.createIcons();
+        }
+
+        function renderRelatedAppManager() {
+            const wrap = document.getElementById('related-app-manager-list');
+            if (!wrap) return;
+            const items = Array.isArray(config.shortcuts) ? config.shortcuts : [];
+            if (!items.length) {
+                wrap.innerHTML = '<p class="text-xs text-[var(--text-muted)] py-3">Belum ada aplikasi terkait.</p>';
+                return;
+            }
+            wrap.innerHTML = items.map((item, index) => `
+                <div class="flex items-center gap-3 p-3 rounded-xl" style="border:1px solid var(--border);background:rgba(255,255,255,.025);">
+                    <div class="w-9 h-9 rounded-lg flex items-center justify-center flex-shrink-0 overflow-hidden" style="background:${escapeHtml(item.tone || 'rgba(0,212,255,0.12)')};border:1px solid ${escapeHtml(item.accent || '#00D4FF')}66;">
+                        ${item.iconUrl ? `<img src="${escapeHtml(item.iconUrl)}" alt="" style="width:22px;height:22px;object-fit:contain;">` : '<i data-lucide="app-window" class="w-4 h-4"></i>'}
+                    </div>
+                    <div class="min-w-0 flex-1">
+                        <div class="text-xs font-bold text-[var(--text-main)] truncate">${escapeHtml(item.label || 'Tanpa nama')}</div>
+                        <div class="text-[9px] text-[var(--text-muted)] truncate">${escapeHtml(item.url || '-')}</div>
+                    </div>
+                    <button type="button" onclick="editRelatedApp(${index})" class="px-3 py-2 rounded-lg text-[10px] font-bold" style="border:1px solid var(--border);color:#00A9CC;">Edit</button>
+                    <button type="button" onclick="deleteRelatedApp(${index})" class="px-3 py-2 rounded-lg text-[10px] font-bold" style="border:1px solid rgba(239,68,68,.35);color:#EF4444;">Hapus</button>
+                </div>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        function resetRelatedAppForm() {
+            document.getElementById('related-app-edit-index').value = '-1';
+            document.getElementById('related-app-label').value = '';
+            document.getElementById('related-app-url').value = '';
+            document.getElementById('related-app-icon').value = '';
+            document.getElementById('related-app-save-label').textContent = 'Tambah aplikasi';
+        }
+
+        function editRelatedApp(index) {
+            const item = config.shortcuts && config.shortcuts[index];
+            if (!item) return;
+            document.getElementById('related-app-edit-index').value = String(index);
+            document.getElementById('related-app-label').value = item.label || '';
+            document.getElementById('related-app-url').value = item.url || '';
+            document.getElementById('related-app-icon').value = item.iconUrl || '';
+            document.getElementById('related-app-save-label').textContent = 'Simpan perubahan';
+            document.getElementById('related-app-label').focus();
+        }
+
+        function persistRelatedApps(message) {
+            db.ref('config/shortcuts').set(config.shortcuts).then(() => {
+                renderDashboardShortcuts();
+                showToast(message, 'success');
+            }).catch(error => showToast(`Gagal menyimpan aplikasi (${error.message}).`, 'error'));
+        }
+
+        function saveRelatedApp() {
+            const label = document.getElementById('related-app-label').value.trim();
+            const url = document.getElementById('related-app-url').value.trim();
+            const iconUrl = document.getElementById('related-app-icon').value.trim();
+            if (!label) { showToast('Nama aplikasi wajib diisi.', 'error'); return; }
+            if (!/^https?:\/\/\S+/i.test(url)) { showToast('URL aplikasi harus diawali http:// atau https://.', 'error'); return; }
+            if (iconUrl && !/^https?:\/\/\S+/i.test(iconUrl)) { showToast('URL ikon harus diawali http:// atau https://.', 'error'); return; }
+
+            if (!Array.isArray(config.shortcuts)) config.shortcuts = [];
+            const editIndex = Number(document.getElementById('related-app-edit-index').value);
+            if (editIndex >= 0 && config.shortcuts[editIndex]) {
+                config.shortcuts[editIndex] = { ...config.shortcuts[editIndex], label, url, iconUrl };
+                persistRelatedApps('Aplikasi terkait berhasil diperbarui!');
+            } else {
+                config.shortcuts.push({ label, url, iconUrl, accent: '#00D4FF', tone: 'rgba(0,212,255,0.12)' });
+                persistRelatedApps('Aplikasi terkait berhasil ditambahkan!');
+            }
+            resetRelatedAppForm();
+        }
+
+        function deleteRelatedApp(index) {
+            const item = config.shortcuts && config.shortcuts[index];
+            if (!item) return;
+            dlpkConfirm(`Hapus aplikasi "${item.label}"?`, () => {
+                config.shortcuts.splice(index, 1);
+                persistRelatedApps('Aplikasi terkait berhasil dihapus!');
+                resetRelatedAppForm();
+            });
         }
 
         function updateUIFromConfig() {
