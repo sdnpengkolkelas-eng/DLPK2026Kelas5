@@ -1902,30 +1902,60 @@
             text-shadow: 0 1px 0 rgba(255,255,255,0.8);
         }
         #page-print .grid > div {
-            min-height: 276px;
-            padding: 1.25rem;
-            gap: 1.1rem;
-            background: linear-gradient(155deg, rgba(15,23,42,0.96), rgba(11,18,32,0.94)) !important;
-            border: 1px solid rgba(148,163,184,0.16) !important;
-            border-radius: 1.25rem;
-            box-shadow: 0 8px 24px rgba(2,8,23,0.16);
+            width: 100%;
+            max-width: 230px;
+            justify-self: center;
+            min-height: 178px;
+            padding: .78rem;
+            gap: .42rem;
+            background:
+                radial-gradient(circle at 92% 8%, rgba(0,212,255,.14), transparent 34%),
+                linear-gradient(145deg, rgba(15,23,42,.98), rgba(11,18,32,.94)) !important;
+            border: 0 !important;
+            border-radius: 1.1rem 1.1rem 1.1rem .45rem;
+            box-shadow: 0 8px 20px rgba(2,8,23,.16);
             transform: none !important;
             transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
         }
+        #page-print > .space-y-3 > .grid {
+            grid-template-columns: repeat(4, 230px) !important;
+            justify-content: start;
+            gap: 12px;
+        }
+        @media (max-width: 1279px) {
+            #page-print > .space-y-3 > .grid {
+                grid-template-columns: repeat(3, 230px) !important;
+                justify-content: start;
+            }
+        }
+        @media (max-width: 767px) {
+            #page-print > .space-y-3 > .grid {
+                grid-template-columns: repeat(2, minmax(0, 230px)) !important;
+                justify-content: start;
+            }
+        }
+        @media (max-width: 540px) {
+            #page-print > .space-y-3 > .grid {
+                grid-template-columns: minmax(0, 230px) !important;
+                justify-content: start;
+            }
+        }
         #page-print .grid > div:hover {
-            border-color: rgba(0,212,255,0.42) !important;
-            box-shadow: 0 14px 30px rgba(2,8,23,0.24), 0 0 0 1px rgba(0,212,255,0.08);
+            box-shadow: 0 14px 28px rgba(2,8,23,.22), 0 0 0 1px rgba(0,212,255,.10);
             transform: translateY(-3px) !important;
         }
         #page-print .grid > div > .absolute { display: none; }
         #page-print .grid > div > .flex.items-center.justify-between > div:first-child {
-            background: rgba(0,212,255,0.1) !important;
-            border: 1px solid rgba(0,212,255,0.22) !important;
-            color: #00D4FF !important;
+            width: 36px !important;
+            height: 36px !important;
+            border-radius: 12px 12px 12px 5px !important;
+            background: rgba(0,212,255,0.12) !important;
+            border: 0 !important;
+            color: #67D8F2 !important;
         }
         #page-print .grid > div .modern-input {
             width: 100%;
-            min-height: 42px;
+            min-height: 36px;
         }
         #page-print .print-select-label {
             display: block;
@@ -1945,24 +1975,26 @@
         }
         #page-print .print-semester-control .modern-input { min-width: 180px; }
         #page-print .grid > div > button {
-            min-height: 42px;
+            min-height: 32px;
+            border-radius: 10px 10px 10px 4px !important;
             background: linear-gradient(135deg,#006B8F,#0C7FA3) !important;
             color: #FFFFFF !important;
             box-shadow: none !important;
-            border: 1px solid rgba(0,212,255,0.18) !important;
+            border: 0 !important;
         }
         #page-print .grid > div > button:hover {
             background: linear-gradient(135deg,#0C7FA3,#155E75) !important;
             box-shadow: 0 6px 16px rgba(0,107,143,0.24) !important;
         }
         html[data-theme="light"] #page-print .grid > div {
-            background: linear-gradient(155deg,#FFFFFF,#F8FBFD) !important;
-            border-color: #D7E4EA !important;
-            box-shadow: 0 8px 22px rgba(15,23,42,0.06);
+            background:
+                radial-gradient(circle at 92% 8%, rgba(0,163,217,.11), transparent 34%),
+                linear-gradient(145deg,#FFFFFF,#F7FBFD) !important;
+            border: 0 !important;
+            box-shadow: 0 10px 24px rgba(15,61,78,.10);
         }
         html[data-theme="light"] #page-print .grid > div:hover {
-            border-color: #74BBD0 !important;
-            box-shadow: 0 12px 26px rgba(15,23,42,0.1);
+            box-shadow: 0 16px 30px rgba(15,61,78,.15);
             transform: translateY(-3px) !important;
         }
         html[data-theme="light"] #page-print .print-semester-control {
@@ -5257,6 +5289,324 @@
                 max-width: 100% !important;
             }
         }
+
+        .dashboard-summary-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 58fr) minmax(260px, 42fr);
+            grid-template-rows: 250px 356px;
+            gap: 14px 16px;
+            align-items: stretch;
+            margin-top: -18px;
+            width: 100%;
+        }
+        .dashboard-summary-grid #dash-jadwal-hari-ini {
+            margin-top: 0;
+            grid-column: 1;
+            grid-row: 1 / span 2;
+            height: 620px;
+            overflow: hidden;
+            border-radius: 26px !important;
+            box-shadow: 0 14px 34px rgba(15,61,78,0.08);
+        }
+        .dashboard-summary-side {
+            display: contents;
+        }
+        .dashboard-summary-side .dashboard-summary-card {
+            min-height: 0;
+        }
+        .dashboard-summary-side .dashboard-summary-card:nth-child(1) {
+            grid-column: 2;
+            grid-row: 1;
+            height: 250px;
+            border-radius: 28px 28px 28px 10px;
+            background:
+                radial-gradient(circle at 100% 0%, rgba(125,211,252,.22), transparent 42%),
+                linear-gradient(145deg, #0C6A91 0%, #075779 100%);
+            border: 1px solid rgba(125,211,252,.22);
+            color: #FFFFFF;
+            box-shadow: 0 14px 32px rgba(7,87,121,.22);
+        }
+        .dashboard-summary-side .dashboard-summary-card:nth-child(2) {
+            grid-column: 2;
+            grid-row: 2;
+            height: 356px;
+            overflow: visible;
+            border-radius: 28px 10px 28px 28px;
+            background:
+                radial-gradient(circle at 100% 0%, rgba(255,255,255,.82), transparent 38%),
+                linear-gradient(145deg, #DFF3FA 0%, #BFDDEB 100%);
+            border: 1px solid rgba(0,163,217,.16);
+            color: #174E63;
+            box-shadow: 0 14px 32px rgba(69,139,166,.16);
+        }
+        .dashboard-summary-card {
+            margin-top: 0;
+            background: rgba(255,255,255,0.82);
+            border: 0;
+            border-radius: 24px;
+            padding: 18px;
+            box-shadow: 0 12px 30px rgba(15,61,78,0.07);
+            color: #334155;
+            overflow: hidden;
+        }
+        .dashboard-summary-card,
+        #dash-jadwal-hari-ini {
+            transition: transform .25s ease, box-shadow .25s ease;
+        }
+        .dashboard-summary-card:hover,
+        #dash-jadwal-hari-ini:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 18px 42px rgba(15,61,78,0.14);
+        }
+        html[data-theme="light"] .dashboard-summary-card {
+            background: linear-gradient(145deg,rgba(255,255,255,.96),rgba(246,251,253,.88));
+            border: 0;
+        }
+        html[data-theme="light"] #dash-jadwal-hari-ini {
+            border: 0 !important;
+            box-shadow: 0 16px 38px rgba(15,61,78,0.10);
+        }
+        html[data-theme="light"] .dashboard-summary-card [style*="color:#94A3B8"] {
+            color: #64748B !important;
+        }
+        html[data-theme="light"] .dashboard-attendance-ring-inner {
+            background: #FFFFFF;
+        }
+        .dashboard-attendance-ring {
+            --attendance-hadir: 0%;
+            --attendance-sakit: 0%;
+            --attendance-izin: 0%;
+            --attendance-alfa: 0%;
+            width: 138px;
+            height: 138px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            background:
+                radial-gradient(circle at 50% 50%, transparent 0 57%, #FFFFFF 58% 68%, transparent 69%),
+                conic-gradient(from -90deg,
+                    #22C55E 0 var(--attendance-hadir),
+                    #FACC15 var(--attendance-hadir) var(--attendance-sakit),
+                    #FB923C var(--attendance-sakit) var(--attendance-izin),
+                    #EF4444 var(--attendance-izin) var(--attendance-alfa),
+                    #EDF2F4 var(--attendance-alfa) 100%);
+            box-shadow: 0 18px 34px rgba(3,49,72,.28), inset 0 2px 4px rgba(255,255,255,.55), inset 0 -5px 10px rgba(1,54,79,.16);
+            position: relative;
+            flex-shrink: 0;
+        }
+        .dashboard-attendance-ring::after {
+            content: '';
+            position: absolute;
+            inset: 7px;
+            border-radius: 50%;
+            border: 1px solid rgba(255,255,255,.58);
+            pointer-events: none;
+        }
+        .dashboard-attendance-ring-inner {
+            width: 88px;
+            height: 88px;
+            border-radius: 50%;
+            background: #FFFFFF;
+            display: grid;
+            place-items: center;
+            text-align: center;
+            box-shadow: 0 8px 18px rgba(15,61,78,.14), inset 0 0 0 1px rgba(22,138,104,.07);
+        }
+        html[data-theme="light"] #dash-jadwal-hari-ini {
+            border-radius: 20px !important;
+            box-shadow: 0 10px 30px rgba(15,61,78,0.08);
+        }
+        html[data-theme="light"] #dash-jadwal-hari-ini [style*="background:rgba(255,255,255"] ,
+        html[data-theme="light"] #dash-jadwal-hari-ini [style*="background:#07101F"] {
+            background: #FFFFFF !important;
+        }
+        #dash-schedule-clock {
+            position: relative !important;
+            top: auto !important;
+            left: auto !important;
+            transform: none !important;
+            width: max-content;
+            max-width: 100%;
+            margin: -34px auto 0;
+            z-index: 10;
+        }
+        #dash-schedule-clock > div:first-child {
+            border-radius: 14px !important;
+            padding: 8px 14px 7px !important;
+            box-shadow: 0 8px 20px rgba(15,61,78,0.12) !important;
+        }
+        html[data-theme="light"] #dash-schedule-clock > div:first-child {
+            background: linear-gradient(180deg,#F8FCFE,#EDF7FA) !important;
+            border-color: #B9DCE6 !important;
+        }
+        html[data-theme="light"] #dash-schedule-clock #dash-clock-date {
+            background: transparent !important;
+            color: #558291 !important;
+        }
+        #dash-schedule-header {
+            padding: 8px 14px 8px !important;
+            justify-content: center !important;
+        }
+        #dash-schedule-header > div {
+            justify-content: center;
+        }
+        #dash-schedule-header > div > div:first-child {
+            display: none;
+        }
+        #dash-jadwal-rail-wrap {
+            max-height: none;
+            overflow: visible;
+            padding: 4px 14px 12px !important;
+        }
+        #dash-jadwal-list {
+            padding-bottom: 4px;
+        }
+        #dash-jadwal-list > div {
+            gap: 8px !important;
+            padding: 8px 10px !important;
+            border-radius: 12px !important;
+        }
+        @media (max-width: 1180px) {
+            .dashboard-summary-grid {
+                grid-template-columns: minmax(0, 58fr) minmax(240px, 42fr);
+            }
+        }
+        @media (max-width: 1023px) {
+            .dashboard-summary-grid {
+                grid-template-columns: 1fr;
+                grid-template-rows: auto;
+            }
+            .dashboard-summary-grid #dash-jadwal-hari-ini {
+                grid-column: 1;
+                grid-row: auto;
+                height: auto;
+                max-height: 360px;
+            }
+            .dashboard-summary-side {
+                display: grid;
+                grid-column: 1;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 16px;
+            }
+            .dashboard-summary-side .dashboard-summary-card {
+                margin-top: 0;
+                grid-column: auto;
+                grid-row: auto;
+                height: auto;
+                min-height: 280px;
+            }
+            .dashboard-summary-side .dashboard-summary-card:nth-child(1),
+            .dashboard-summary-side .dashboard-summary-card:nth-child(2) {
+                grid-column: auto;
+                grid-row: auto;
+            }
+        }
+        @media (max-width: 640px) {
+            .dashboard-summary-grid { grid-template-columns: 1fr; }
+            .dashboard-summary-side { grid-template-columns: 1fr; }
+        }
+        .dashboard-control-select,
+        .dashboard-control-date {
+            border: 1px solid rgba(148,163,184,.22);
+            background: rgba(255,255,255,.78);
+            color: #315766;
+            border-radius: 11px;
+            height: 30px;
+            padding: 0 9px;
+            font-size: 9px;
+            font-weight: 800;
+            outline: none;
+            box-shadow: 0 5px 14px rgba(15,61,78,.08);
+        }
+        .dashboard-control-select {
+            min-width: 96px;
+        }
+        .dashboard-control-date {
+            max-width: 112px;
+        }
+        #dash-jadwal-hari-ini {
+            background: linear-gradient(145deg,#FFFFFF,#F4FAFC) !important;
+        }
+        #dash-jadwal-list {
+            display: grid;
+            gap: 4px;
+            position: relative;
+        }
+        #dash-jadwal-list::before {
+            content: '';
+            position: absolute;
+            left: 15px;
+            top: 13px;
+            bottom: 13px;
+            width: 2px;
+            background: linear-gradient(180deg,rgba(0,163,217,.08),rgba(0,163,217,.38),rgba(0,163,217,.08));
+        }
+        #dash-jadwal-list > div {
+            border: 0 !important;
+            background: transparent !important;
+            box-shadow: none !important;
+            border-radius: 12px !important;
+            margin: 0 !important;
+        }
+        #dash-jadwal-list > .dash-jadwal-current {
+            background: rgba(22,163,74,.08) !important;
+        }
+        .dashboard-school-strip {
+            display: grid;
+            grid-template-columns: auto minmax(0,1fr);
+            gap: 24px;
+            align-items: center;
+            margin-top: 8px;
+            padding: 14px 18px;
+            background: linear-gradient(90deg,rgba(255,255,255,.82),rgba(238,248,251,.72));
+            border-top: 1px solid rgba(0,163,217,.18);
+            border-bottom: 1px solid rgba(0,163,217,.12);
+        }
+        .dashboard-school-title {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #0C6A91;
+            font-size: 9px;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: .12em;
+            white-space: nowrap;
+        }
+        .dashboard-school-items {
+            display: grid;
+            grid-template-columns: 1.2fr .7fr 1fr 1.3fr;
+            gap: 18px;
+            min-width: 0;
+        }
+        .dashboard-school-item {
+            display: grid;
+            gap: 2px;
+            min-width: 0;
+        }
+        .dashboard-school-item > span {
+            color: #78909A;
+            font-size: 7px;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: .12em;
+        }
+        .dashboard-school-item strong {
+            color: #17384A;
+            font-size: 9px;
+            line-height: 1.35;
+        }
+        .dashboard-school-item small {
+            color: #78909A;
+            font-size: 8px;
+        }
+        .dashboard-school-address strong {
+            font-weight: 600;
+        }
+        @media (max-width: 900px) {
+            .dashboard-school-strip { grid-template-columns: 1fr; gap: 10px; }
+            .dashboard-school-items { grid-template-columns: repeat(2,minmax(0,1fr)); }
+        }
     </style>
 </head>
 <body class="h-full flex">
@@ -5468,39 +5818,35 @@
                     </div>
                 </div>
 
+                <div id="dash-schedule-clock" style="display:flex;flex-direction:column;align-items:center;width:max-content;max-width:100%;margin:-34px auto 0;">
+                    <div style="position:relative;display:inline-flex;align-items:center;gap:0;padding:10px 16px 9px;border-radius:14px;background:linear-gradient(180deg,#F8FCFE,#EDF7FA);border:1px solid #B9DCE6;box-shadow:0 10px 28px rgba(15,61,78,0.12);">
+                        <div class="seg-display" id="seg-clock-display">
+                            <div class="seg-digit" id="seg-h1"></div>
+                            <div class="seg-digit" id="seg-h2"></div>
+                            <div class="seg-colon">
+                                <div class="seg-dot" id="seg-dot1"></div>
+                                <div class="seg-dot" id="seg-dot2"></div>
+                            </div>
+                            <div class="seg-digit" id="seg-m1"></div>
+                            <div class="seg-digit" id="seg-m2"></div>
+                        </div>
+                    </div>
+                    <div id="dash-clock-date" style="font-size:8px;font-weight:800;color:#558291;text-transform:uppercase;letter-spacing:.15em;margin-top:7px;white-space:nowrap;"></div>
+                    <div id="dash-clock-hh" style="display:none;">00</div>
+                    <div id="dash-clock-mm" style="display:none;">00</div>
+                    <div id="dash-clock-ss" style="display:none;">00</div>
+                </div>
+                <div class="dashboard-summary-grid">
                 <!-- Jadwal Hari Ini -->
-                <div id="dash-jadwal-hari-ini" class="relative rounded-2xl" style="background:#07101F;border:1px solid rgba(0,212,255,0.12);margin-top:28px;overflow:visible;">
+                <div id="dash-jadwal-hari-ini" class="relative rounded-2xl" style="background:#07101F;border:1px solid rgba(0,212,255,0.12);">
                     <!-- Top accent -->
                     <div style="position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,#00D4FF,#7C3AED,#00D4FF);background-size:200%;animation:shimmer 3s linear infinite;z-index:2;"></div>
                     <!-- Glow -->
                     <div style="position:absolute;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(0,212,255,0.05),transparent 65%);top:-100px;right:-80px;pointer-events:none;z-index:0;"></div>
 
-                    <!-- Jam digital modern yang lebih jelas dan mudah dibaca -->
-                    <div id="dash-schedule-clock" style="position:absolute;top:-22px;left:50%;transform:translateX(-50%);z-index:10;display:flex;flex-direction:column;align-items:center;">
-                        <div style="position:relative;display:inline-flex;align-items:center;gap:0;padding:10px 16px 9px;border-radius:12px;background:linear-gradient(180deg, rgba(11,18,32,0.98), rgba(8,18,31,0.96));border:1px solid rgba(0,212,255,0.28);box-shadow:0 0 20px rgba(0,212,255,0.08),0 6px 18px rgba(0,0,0,0.55);">
-                            <div style="position:absolute;inset:0;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);pointer-events:none;"></div>
-                            <div class="seg-display" id="seg-clock-display">
-                                <div class="seg-digit" id="seg-h1"></div>
-                                <div class="seg-digit" id="seg-h2"></div>
-                                <div class="seg-colon">
-                                    <div class="seg-dot" id="seg-dot1"></div>
-                                    <div class="seg-dot" id="seg-dot2"></div>
-                                </div>
-                                <div class="seg-digit" id="seg-m1"></div>
-                                <div class="seg-digit" id="seg-m2"></div>
-                            </div>
-                        </div>
-                        <div id="dash-clock-date" style="font-size:7.5px;font-weight:800;color:rgba(0,212,255,0.6);text-transform:uppercase;letter-spacing:.15em;margin-top:6px;white-space:nowrap;background:#07101F;padding:0 8px;border-radius:999px;">
-                        </div>
-                    </div>
-                    <!-- Hidden elements untuk JS compatibility -->
-                    <div id="dash-clock-hh" style="display:none;">00</div>
-                    <div id="dash-clock-mm" style="display:none;">00</div>
-                    <div id="dash-clock-ss" style="display:none;">00</div>
-
                     <!-- Header -->
                     <div id="dash-schedule-header" style="position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;padding:32px 18px 10px;">
-                        <div style="display:flex;align-items:center;gap:10px;">
+                        <div style="display:flex;align-items:center;gap:10px;min-width:0;">
                             <div style="width:36px;height:36px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,rgba(0,212,255,0.18),rgba(124,58,237,0.12));border:1px solid rgba(0,212,255,0.25);flex-shrink:0;">
                                 <i data-lucide="calendar-clock" style="width:16px;height:16px;color:#00D4FF;"></i>
                             </div>
@@ -5509,6 +5855,15 @@
                                 <div id="dash-jadwal-hari" style="font-size:14px;font-weight:900;text-transform:uppercase;letter-spacing:.1em;color:#E5E7EB;"></div>
                             </div>
                         </div>
+                        <select id="dash-schedule-day" class="dashboard-control-select" onchange="changeDashboardScheduleDay(this.value)" aria-label="Pilih hari jadwal">
+                            <option value="Senin">Senin</option>
+                            <option value="Selasa">Selasa</option>
+                            <option value="Rabu">Rabu</option>
+                            <option value="Kamis">Kamis</option>
+                            <option value="Jumat">Jumat</option>
+                            <option value="Sabtu">Sabtu</option>
+                            <option value="Minggu">Minggu</option>
+                        </select>
                     </div>
 
                     <!-- Scroll Cards -->
@@ -5516,39 +5871,60 @@
                         <div id="dash-jadwal-list"></div>
                     </div>
                 </div>
-
-                <!-- Identitas Sekolah -->
-                <div class="relative overflow-hidden rounded-2xl" style="background:rgba(13,24,41,0.9);border:1px solid rgba(168,85,247,0.12);">
-                    <div class="absolute top-0 left-0 right-0 h-px" style="background:linear-gradient(90deg,transparent,rgba(168,85,247,0.4),transparent);"></div>
-                    <div class="flex items-center gap-3 px-5 py-4" style="border-bottom:1px solid rgba(168,85,247,0.07);">
-                        <div class="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0" style="background:linear-gradient(135deg,rgba(168,85,247,0.15),rgba(124,58,237,0.1));border:1px solid rgba(168,85,247,0.2);color:#A855F7;">
-                            <i data-lucide="school" class="w-5 h-5"></i>
+                <div class="dashboard-summary-side">
+                    <div class="dashboard-summary-card">
+                        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;">
+                            <div>
+                                <div style="font-size:8px;font-weight:900;text-transform:uppercase;letter-spacing:.18em;color:#DDF6FF;">Presensi Siswa</div>
+                                <input id="dash-presensi-date" class="dashboard-control-date" type="date" onchange="changeDashboardAttendanceDate(this.value)" aria-label="Pilih tanggal presensi">
+                            </div>
+                            <i data-lucide="clipboard-check" style="width:18px;height:18px;color:#DDF6FF;"></i>
                         </div>
-                        <div>
-                            <div class="text-[8px] font-black uppercase tracking-[.2em]" style="color:rgba(168,85,247,0.5);">Institusi</div>
-                            <div class="text-[10px] font-black uppercase tracking-wider" style="color:#A855F7;">Identitas Sekolah</div>
+                        <div id="dash-presensi-content">
+                            <div style="padding:16px 0;text-align:center;font-size:10px;color:#CBEAF4;">Memuat data presensi...</div>
                         </div>
                     </div>
-                    <div class="px-5 py-4 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-                        <div class="space-y-1">
-                            <div class="text-[8px] font-black uppercase tracking-wider" style="color:rgba(156,163,175,0.6);">Nama Sekolah</div>
-                            <div id="dash-sch-nama" class="text-xs font-bold" style="color:#E5E7EB;">...</div>
+                    <div class="dashboard-summary-card">
+                        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;">
+                            <div>
+                                <div style="font-size:8px;font-weight:900;text-transform:uppercase;letter-spacing:.18em;color:#0C6A91;">Jurnal Guru</div>
+                                <input id="dash-jurnal-date" class="dashboard-control-date" type="date" onchange="changeDashboardJournalDate(this.value)" aria-label="Pilih tanggal jurnal">
+                            </div>
+                            <i data-lucide="book-open-text" style="width:18px;height:18px;color:#0C6A91;"></i>
                         </div>
-                        <div class="space-y-1">
-                            <div class="text-[8px] font-black uppercase tracking-wider" style="color:rgba(156,163,175,0.6);">NPSN</div>
-                            <div id="dash-sch-npsn" class="text-xs font-bold font-mono" style="color:#E5E7EB;">...</div>
-                        </div>
-                        <div class="space-y-1">
-                            <div class="text-[8px] font-black uppercase tracking-wider" style="color:rgba(156,163,175,0.6);">Kepala Sekolah</div>
-                            <div id="dash-sch-ks-nama" class="text-xs font-bold" style="color:#E5E7EB;">...</div>
-                            <div id="dash-sch-ks-nip" class="text-[9px] font-bold font-mono" style="color:#9CA3AF;">...</div>
-                        </div>
-                        <div class="space-y-1">
-                            <div class="text-[8px] font-black uppercase tracking-wider" style="color:rgba(156,163,175,0.6);">Alamat</div>
-                            <div id="dash-sch-alamat" class="text-xs font-medium italic leading-relaxed" style="color:rgba(156,163,175,0.8);">...</div>
+                        <div id="dash-jurnal-content">
+                            <div style="padding:16px 0;text-align:center;font-size:10px;color:#47778C;">Memuat ringkasan jurnal...</div>
                         </div>
                     </div>
                 </div>
+                </div>
+
+                <!-- Identitas Sekolah -->
+                <section class="dashboard-school-strip" aria-label="Identitas Sekolah">
+                    <div class="dashboard-school-title">
+                        <i data-lucide="school" class="w-4 h-4"></i>
+                        <span>Identitas Sekolah</span>
+                    </div>
+                    <div class="dashboard-school-items">
+                        <div class="dashboard-school-item">
+                            <span>Nama Sekolah</span>
+                            <strong id="dash-sch-nama">...</strong>
+                        </div>
+                        <div class="dashboard-school-item">
+                            <span>NPSN</span>
+                            <strong id="dash-sch-npsn">...</strong>
+                        </div>
+                        <div class="dashboard-school-item">
+                            <span>Kepala Sekolah</span>
+                            <strong id="dash-sch-ks-nama">...</strong>
+                            <small id="dash-sch-ks-nip">...</small>
+                        </div>
+                        <div class="dashboard-school-item dashboard-school-address">
+                            <span>Alamat</span>
+                            <strong id="dash-sch-alamat">...</strong>
+                        </div>
+                    </div>
+                </section>
 
             </div>
 
@@ -5622,6 +5998,7 @@
                                 <div>
                                     <label class="text-[10px] font-black text-[var(--text-muted)] uppercase tracking-widest mb-2 block ml-1">Mata Pelajaran</label>
                                     <select id="jrn-mapel" class="modern-input font-bold text-[var(--text-main)]" onchange="perbaruiPilihanCPJurnal('')"></select>
+                                    <input id="jrn-mapel-lain" type="text" class="modern-input font-bold text-[var(--text-main)] mt-2 hidden" placeholder="Tulis mata pelajaran lainnya..." oninput="perbaruiPilihanCPJurnal('')">
                                 </div>
                                 <div>
                                     <label class="text-[10px] font-black text-[var(--text-muted)] uppercase tracking-widest mb-2 block ml-1">Semester</label>
@@ -5641,6 +6018,22 @@
                                     <label class="text-[10px] font-black text-[var(--text-muted)] uppercase tracking-widest mb-2 block ml-1">Materi Pokok</label>
                                     <textarea id="jrn-materi" rows="4" class="modern-input font-medium text-[var(--text-main)] text-sm" placeholder="Tuliskan materi..."></textarea>
                                 </div>
+                                <div>
+                                    <label class="text-[10px] font-black text-[var(--text-muted)] uppercase tracking-widest mb-2 block ml-1">Kegiatan Pembelajaran</label>
+                                    <textarea id="jrn-kegiatan" rows="4" class="modern-input font-medium text-[var(--text-main)] text-sm" placeholder="Tuliskan rangkaian kegiatan pembelajaran..."></textarea>
+                                </div>
+                                <div>
+                                    <label class="text-[10px] font-black text-[var(--text-muted)] uppercase tracking-widest mb-2 block ml-1">Hasil / Refleksi</label>
+                                    <textarea id="jrn-refleksi" rows="4" class="modern-input font-medium text-[var(--text-main)] text-sm" placeholder="Tuliskan hasil atau refleksi pembelajaran..."></textarea>
+                                </div>
+                                <div>
+                                    <label class="text-[10px] font-black text-[var(--text-muted)] uppercase tracking-widest mb-2 block ml-1">Tindak Lanjut</label>
+                                    <textarea id="jrn-tindak-lanjut" rows="4" class="modern-input font-medium text-[var(--text-main)] text-sm" placeholder="Tuliskan tindak lanjut..."></textarea>
+                                </div>
+                                <div class="rounded-2xl p-4" style="background:rgba(0,163,217,.07);border:1px solid rgba(0,163,217,.16);">
+                                    <div class="text-[10px] font-black uppercase tracking-widest mb-3" style="color:#0C6A91;">Kehadiran Siswa <span style="color:#64748B;">(otomatis dari Presensi)</span></div>
+                                    <div id="jrn-kehadiran-ringkasan" class="text-[10px] leading-relaxed" style="color:#334155;">Memuat data kehadiran...</div>
+                                </div>
                                 <input type="hidden" id="jrn-edit-id">
                                 <button onclick="saveJournalEntry()" id="btn-save-jrn" class="w-full btn-primary py-4 text-xs">Simpan Jurnal</button>
                                 <button onclick="cancelEditJournal()" id="btn-cancel-jrn" class="hidden w-full bg-[rgba(255,255,255,0.05)] text-[var(--text-muted)] hover:text-[var(--text-main)] py-3.5 rounded-xl font-black text-[10px] uppercase tracking-widest mt-3 transition-all border border-[var(--border)]">Batal Edit</button>
@@ -5657,9 +6050,11 @@
                                 <table class="modern-table w-full">
                                     <thead>
                                         <tr>
-                                            <th class="w-32">Mapel</th>
-                                            <th>CP</th>
-                                            <th>Materi</th>
+                                            <th class="w-28">Mapel</th>
+                                            <th>CP/ATP</th>
+                                            <th>Materi & Kegiatan</th>
+                                            <th>Hasil / Refleksi</th>
+                                            <th>Tindak Lanjut</th>
                                             <th class="text-center w-24">Aksi</th>
                                         </tr>
                                     </thead>
@@ -5754,6 +6149,16 @@
                         <button type="button" class="semester-tab active" aria-pressed="true" data-semester="semester1" onclick="setGradeSemester('semester1')">Semester 1</button>
                         <button type="button" class="semester-tab" aria-pressed="false" data-semester="semester2" onclick="setGradeSemester('semester2')">Semester 2</button>
                     </div>
+                </div>
+                <div class="rounded-2xl p-4" style="background:#FFFFFF;border:1px solid #DCEAF0;box-shadow:0 8px 24px rgba(15,61,78,0.07);">
+                    <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3 mb-3">
+                        <div>
+                            <div class="text-[9px] font-black uppercase tracking-[.16em]" style="color:#0C6A91;">Mata Pelajaran</div>
+                            <p class="text-[10px] mt-1" style="color:#64748B;">Pilih mata pelajaran untuk menampilkan tabel nilainya.</p>
+                        </div>
+                        <select id="grade-view-subject" class="modern-input text-xs font-bold md:min-w-[220px]" aria-label="Pilih mata pelajaran nilai" onchange="setGradeViewSubject(this.value)"></select>
+                    </div>
+                    <div id="grade-subject-chips" class="flex gap-2 overflow-x-auto pb-1" aria-label="Pilihan cepat mata pelajaran"></div>
                 </div>
                 <div class="glass-card p-5 md:p-6">
                     <div class="flex flex-col gap-4">
@@ -6063,7 +6468,7 @@
                             <button type="button" class="semester-tab" aria-pressed="false" data-semester="semester2" onclick="setCapaianPembelajaranSemester('semester2')">Semester 2</button>
                         </div>
                     </div>
-                    <div id="cp-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+                    <div id="cp-grid" class="flex flex-nowrap gap-4 overflow-x-auto pb-3"></div>
                     <div class="document-frame-note">Isi satu CP/ATP per baris pada semester yang sesuai; setiap butir dapat dipilih di Jurnal Harian.</div>
                 </div>
                 </div>
@@ -6304,7 +6709,7 @@
       <div class="w-1 h-4 rounded-full" style="background:linear-gradient(to bottom,#00D4FF,#3B82F6);"></div>
       <span class="text-[10px] font-black uppercase tracking-[.2em]" style="color:#00D4FF;">Data Kelas</span>
     </div>
-    <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+    <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3 items-stretch">
 
       <!-- 1 -->
       <div class="relative overflow-hidden rounded-2xl p-5 flex flex-col gap-4 transition-all duration-300" style="background:rgba(13,24,41,0.9);border:1px solid rgba(0,212,255,0.12);" onmouseover="this.style.borderColor='rgba(0,212,255,0.35)';this.style.transform='translateY(-2px)'" onmouseout="this.style.borderColor='rgba(0,212,255,0.12)';this.style.transform='none'">
@@ -6391,7 +6796,7 @@
         </select>
       </div>
     </div>
-    <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
+    <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3 items-stretch">
 
       <!-- 4 -->
       <div class="relative overflow-hidden rounded-2xl p-5 flex flex-col gap-4 transition-all duration-300" style="background:rgba(13,24,41,0.9);border:1px solid rgba(243,156,18,0.15);" onmouseover="this.style.borderColor='rgba(243,156,18,0.4)';this.style.transform='translateY(-2px)'" onmouseout="this.style.borderColor='rgba(243,156,18,0.15)';this.style.transform='none'">
@@ -6918,6 +7323,7 @@
         let gradesData = {};
         let gradesSemester2Data = {};
         let activeGradeSemester = 'semester1';
+        let activeGradeSubject = 'BAHASA INDONESIA';
         let journalData = {};
         let currentJournalDate = new Date();
         let attendanceWriteTimer = null;
@@ -7089,6 +7495,7 @@
                 setDesktopSidebarState(false);
             }
             setupDashboardScheduleScroll();
+            renderDashboardSummary();
             lucide.createIcons();
         }
 
@@ -7143,6 +7550,7 @@
             listenToFirebase('journal', snap => {
                 journalData = snap.val() || {};
                 if(document.getElementById('page-journal').classList.contains('hidden') === false) renderJournalDay();
+                renderDashboardSummary();
             });
             listenToFirebase('config', (snapshot) => {
                 const c = snapshot.val();
@@ -7162,6 +7570,7 @@
                 if (s) students = Object.keys(s).map(k => ({...s[k], id: k}));
                 else students = [];
                 if (document.getElementById('page-students').classList.contains('hidden') === false) renderSiswa();
+                renderDashboardSummary();
             });
 
             listenToFirebase('attendance', (snapshot) => {
@@ -7176,6 +7585,7 @@
                     return;
                 }
                 if (document.getElementById('page-attendance').classList.contains('hidden') === false) updateAbsenDOM();
+                renderDashboardSummary();
             });
 
             listenToFirebase('grades', (snapshot) => {
@@ -7677,11 +8087,13 @@
                 const selectedMapel = combo.value;
                 const selectedSemester = semesterCombo.value;
                 const selectedCP = cpCombo.value;
-                combo.innerHTML = '<option value="">Pilih mata pelajaran</option>' + subjects.map(s => `<option value="${escapeTeksCP(s)}">${escapeTeksCP(s)}</option>`).join('');
+                combo.innerHTML = '<option value="">Pilih mata pelajaran</option>' + subjects.map(s => `<option value="${escapeTeksCP(s)}">${escapeTeksCP(s)}</option>`).join('') + '<option value="LAINNYA">Lainnya...</option>';
                 combo.value = selectedMapel;
                 semesterCombo.value = selectedSemester;
                 perbaruiPilihanCPJurnal(selectedCP);
             }
+            sinkronkanPilihanMapelLain();
+            renderJournalAttendanceSummary();
             
             const dayLogs = journalData[dateKey] || {};
             const list = document.getElementById('journal-day-list');
@@ -7690,7 +8102,12 @@
                 <tr style="border-bottom:1px solid rgba(0,212,255,0.08);transition:background 0.2s;" onmouseover="this.style.background='rgba(0,212,255,0.05)'" onmouseout="this.style.background='transparent'">
                     <td class="px-6 py-4 font-black text-[10px] text-[var(--primary)] uppercase tracking-tighter">${log.mapel}${log.semester ? `<span class="block mt-1 text-[9px] font-bold" style="color:#94A3B8;">${log.semester === 'semester2' ? 'SEMESTER 2' : 'SEMESTER 1'}</span>` : ''}</td>
                     <td class="px-6 py-4 text-[10px] font-medium leading-relaxed max-w-xs text-wrap whitespace-normal" style="color:#9CA3AF;font-style:italic;">${log.cp}</td>
-                    <td class="px-6 py-4 text-[10px] font-semibold leading-relaxed max-w-xs text-wrap whitespace-normal" style="color:#E5E7EB;">${log.materi}</td>
+                    <td class="px-6 py-4 text-[10px] leading-relaxed max-w-xs text-wrap whitespace-normal" style="color:#E5E7EB;">
+                        <div><b style="color:#93C5FD;">Materi:</b> ${log.materi || '-'}</div>
+                        <div class="mt-2"><b style="color:#93C5FD;">Kegiatan:</b> ${log.kegiatan || '-'}</div>
+                    </td>
+                    <td class="px-6 py-4 text-[10px] leading-relaxed max-w-xs text-wrap whitespace-normal" style="color:#E5E7EB;">${log.refleksi || '-'}</td>
+                    <td class="px-6 py-4 text-[10px] leading-relaxed max-w-xs text-wrap whitespace-normal" style="color:#E5E7EB;">${log.tindakLanjut || '-'}</td>
                     <td class="px-6 py-4 text-center">
                         <div class="flex items-center justify-center gap-3">
                             <button onclick="editJournalEntry('${dateKey}', '${id}')" class="text-amber-400 hover:scale-110 transition-transform" title="Edit Jurnal"><i data-lucide="edit" class="w-4 h-4"></i></button>
@@ -7699,13 +8116,17 @@
                     </td>
                 </tr>
             `).join('');
-            if(Object.keys(dayLogs).length === 0) list.innerHTML = `<tr><td colspan="4" class="px-6 py-10 text-center font-bold text-xs uppercase tracking-widest" style="color:rgba(0,212,255,0.4);font-style:italic;">Belum ada jurnal untuk hari ini</td></tr>`;
+            if(Object.keys(dayLogs).length === 0) list.innerHTML = `<tr><td colspan="6" class="px-6 py-10 text-center font-bold text-xs uppercase tracking-widest" style="color:rgba(0,212,255,0.4);font-style:italic;">Belum ada jurnal untuk hari ini</td></tr>`;
             lucide.createIcons();
         }
 
         function perbaruiPilihanCPJurnal(selectedCP) {
             const cpCombo = document.getElementById('jrn-cp');
-            const mapel = document.getElementById('jrn-mapel').value.trim().toLocaleLowerCase('id-ID');
+            sinkronkanPilihanMapelLain();
+            const mapelInput = document.getElementById('jrn-mapel');
+            const mapel = mapelInput.value === 'LAINNYA'
+                ? document.getElementById('jrn-mapel-lain').value.trim().toLocaleLowerCase('id-ID')
+                : mapelInput.value.trim().toLocaleLowerCase('id-ID');
             const semester = document.getElementById('jrn-semester').value;
             const currentCP = selectedCP === undefined ? cpCombo.value : selectedCP;
             if (!mapel || !semester) {
@@ -7729,12 +8150,58 @@
             cpCombo.value = currentCP || '';
         }
 
+        function sinkronkanPilihanMapelLain() {
+            const select = document.getElementById('jrn-mapel');
+            const input = document.getElementById('jrn-mapel-lain');
+            if (!select || !input) return;
+            input.classList.toggle('hidden', select.value !== 'LAINNYA');
+            if (select.value !== 'LAINNYA') input.value = '';
+        }
+
+        function renderJournalAttendanceSummary() {
+            const target = document.getElementById('jrn-kehadiran-ringkasan');
+            if (!target) return;
+            const d = currentJournalDate;
+            const monthKey = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`;
+            const day = d.getDate();
+            const monthData = attendanceData[monthKey] || {};
+            const counts = { H:0, S:0, I:0, A:0, L:0 };
+            const names = { S:[], I:[], A:[] };
+            students.forEach(s => {
+                const status = monthData[s.name]?.[day] || '-';
+                if (Object.prototype.hasOwnProperty.call(counts,status)) counts[status]++;
+                if (status === 'S') names.S.push(s.name);
+                if (status === 'I') names.I.push(s.name);
+                if (status === 'A') names.A.push(s.name);
+            });
+            const recorded = students.filter(s => Object.prototype.hasOwnProperty.call(counts, monthData[s.name]?.[day]));
+            if (!recorded.length) {
+                target.innerHTML = '<b style="color:#B45309;">Belum ada presensi pada tanggal ini.</b>';
+                return;
+            }
+            target.innerHTML = `
+                <div><b>Hadir:</b> ${counts.H} &nbsp; <b>Sakit:</b> ${counts.S} &nbsp; <b>Izin:</b> ${counts.I} &nbsp; <b>Alfa:</b> ${counts.A}</div>
+                ${names.S.length ? `<div class="mt-1"><b>Sakit:</b> ${names.S.join(', ')}</div>` : ''}
+                ${names.I.length ? `<div class="mt-1"><b>Izin:</b> ${names.I.join(', ')}</div>` : ''}
+                ${names.A.length ? `<div class="mt-1"><b>Alfa:</b> ${names.A.join(', ')}</div>` : ''}
+            `;
+        }
+
         function editJournalEntry(dateKey, id) {
             const entry = journalData[dateKey][id];
-            document.getElementById('jrn-mapel').value = entry.mapel;
+            const combo = document.getElementById('jrn-mapel');
+            if (subjects.includes(entry.mapel)) combo.value = entry.mapel;
+            else if (entry.mapel) {
+                combo.value = 'LAINNYA';
+                document.getElementById('jrn-mapel-lain').value = entry.mapel;
+            }
+            sinkronkanPilihanMapelLain();
             document.getElementById('jrn-semester').value = entry.semester || '';
             perbaruiPilihanCPJurnal(entry.cp || '');
             document.getElementById('jrn-materi').value = entry.materi;
+            document.getElementById('jrn-kegiatan').value = entry.kegiatan || '';
+            document.getElementById('jrn-refleksi').value = entry.refleksi || '';
+            document.getElementById('jrn-tindak-lanjut').value = entry.tindakLanjut || '';
             document.getElementById('jrn-edit-id').value = id;
             
             const btnSave = document.getElementById('btn-save-jrn');
@@ -7750,6 +8217,11 @@
             perbaruiPilihanCPJurnal('');
             document.getElementById('jrn-cp').value = "";
             document.getElementById('jrn-materi').value = "";
+            document.getElementById('jrn-kegiatan').value = "";
+            document.getElementById('jrn-refleksi').value = "";
+            document.getElementById('jrn-tindak-lanjut').value = "";
+            document.getElementById('jrn-mapel-lain').value = "";
+            sinkronkanPilihanMapelLain();
             document.getElementById('jrn-edit-id').value = "";
             
             const btnSave = document.getElementById('btn-save-jrn');
@@ -7761,23 +8233,30 @@
         function saveJournalEntry() {
             const y = currentJournalDate.getFullYear(), m = currentJournalDate.getMonth() + 1, d = currentJournalDate.getDate();
             const dateKey = `${y}-${m.toString().padStart(2, '0')}-${d.toString().padStart(2, '0')}`;
-            const mapel = document.getElementById('jrn-mapel').value;
+            const mapelSelect = document.getElementById('jrn-mapel').value;
+            const mapel = mapelSelect === 'LAINNYA' ? document.getElementById('jrn-mapel-lain').value.trim() : mapelSelect;
             const semester = document.getElementById('jrn-semester').value;
             const cp = document.getElementById('jrn-cp').value;
             const materi = document.getElementById('jrn-materi').value;
+            const kegiatan = document.getElementById('jrn-kegiatan').value;
+            const refleksi = document.getElementById('jrn-refleksi').value;
+            const tindakLanjut = document.getElementById('jrn-tindak-lanjut').value;
             const editId = document.getElementById('jrn-edit-id').value;
             
-            if (!mapel || !semester || !cp || !materi) { showToast("Mata pelajaran, semester, CP/ATP, dan materi harus diisi!", "error"); return; }
+            if (!mapel || !semester || !cp || !materi || !kegiatan || !refleksi || !tindakLanjut) { showToast("Lengkapi mata pelajaran, semester, CP/ATP, materi, kegiatan, refleksi, dan tindak lanjut!", "error"); return; }
             
             if(editId) {
-                db.ref(`journal/${dateKey}/${editId}`).update({ mapel, semester, cp, materi }).then(() => {
+                db.ref(`journal/${dateKey}/${editId}`).update({ mapel, semester, cp, materi, kegiatan, refleksi, tindakLanjut }).then(() => {
                     cancelEditJournal();
                     showToast("Jurnal KBM berhasil diperbarui!");
                 });
             } else {
-                db.ref(`journal/${dateKey}`).push({ mapel, semester, cp, materi }).then(() => {
+                db.ref(`journal/${dateKey}`).push({ mapel, semester, cp, materi, kegiatan, refleksi, tindakLanjut }).then(() => {
                     document.getElementById('jrn-cp').value = "";
                     document.getElementById('jrn-materi').value = "";
+                    document.getElementById('jrn-kegiatan').value = "";
+                    document.getElementById('jrn-refleksi').value = "";
+                    document.getElementById('jrn-tindak-lanjut').value = "";
                     showToast("Jurnal KBM berhasil disimpan!");
                 });
             }
@@ -8413,6 +8892,12 @@
             renderNilai();
         }
 
+        function setGradeViewSubject(subject) {
+            if (!subjects.includes(subject)) return;
+            activeGradeSubject = subject;
+            renderNilai();
+        }
+
         function updateSemesterTabState(groupId, activeSemester) {
             const group = document.getElementById(groupId);
             if (!group) return;
@@ -8440,9 +8925,18 @@
             const selectedSubject = subjectSelect.value;
             subjectSelect.innerHTML = subjects.map(subject => `<option value="${subject}">${subject}</option>`).join('');
             if (subjects.includes(selectedSubject)) subjectSelect.value = selectedSubject;
+            const viewSubjectSelect = document.getElementById('grade-view-subject');
+            if (viewSubjectSelect) {
+                viewSubjectSelect.innerHTML = subjects.map(subject => `<option value="${subject}">${subject}</option>`).join('');
+                viewSubjectSelect.value = activeGradeSubject;
+            }
+            const chips = document.getElementById('grade-subject-chips');
+            if (chips) {
+                chips.innerHTML = subjects.map(subject => `<button type="button" onclick="setGradeViewSubject('${subject.replace(/'/g,"\\'")}')" style="flex:0 0 auto;border:0;border-radius:999px;padding:7px 11px;font-size:8px;font-weight:900;text-transform:uppercase;letter-spacing:.05em;cursor:pointer;background:${subject === activeGradeSubject ? '#0C6A91' : '#EDF5F8'};color:${subject === activeGradeSubject ? '#FFFFFF' : '#47778C'};">${subject}</button>`).join('');
+            }
             updateSemesterTabState('grade-semester-tabs', activeGradeSemester);
             container.innerHTML = '';
-            subjects.forEach(sub => {
+            [activeGradeSubject].forEach(sub => {
                 const cfg = gradeConfigs[sub] || { ph: ['PH 1'] };
                 const headerBg = isLight ? '#EAF6FB' : 'rgba(0,212,255,0.04)';
                 const headerText = isLight ? '#0F172A' : '#9CA3AF';
@@ -8669,11 +9163,26 @@
             renderDashJadwal();
         });
 
+        let dashboardScheduleDay = '';
+
+        function changeDashboardScheduleDay(day) {
+            dashboardScheduleDay = day || '';
+            renderDashJadwal();
+        }
+
         function renderDashJadwal() {
             const hariNames = ['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
             const now = new Date();
-            const hariIni = hariNames[now.getDay()];
+            const hariIni = dashboardScheduleDay || hariNames[now.getDay()];
             const jamNow = now.getHours() * 60 + now.getMinutes();
+            const isSelectedToday = hariIni === hariNames[now.getDay()];
+            const scheduleDaySelect = document.getElementById('dash-schedule-day');
+            if (scheduleDaySelect && !dashboardScheduleDay) {
+                scheduleDaySelect.value = hariIni;
+                dashboardScheduleDay = hariIni;
+            } else if (scheduleDaySelect) {
+                scheduleDaySelect.value = hariIni;
+            }
 
             const entries = Object.entries(scheduleData)
                 .map(([slotId, s]) => {
@@ -8709,55 +9218,137 @@
             listEl.innerHTML = entries.map((e, idx) => {
                 const jamStr = e.mulai + '  ' + e.selesai;
                 const s = parseJam(e.mulai), en = parseJam(e.selesai);
-                const isNow = s >= 0 && en >= 0 && jamNow >= s && jamNow < en;
-                const isPast = en >= 0 && jamNow >= en;
-                const isNext = !isNow && !isPast && entries.slice(0, idx).every(prev => {
+                const isNow = isSelectedToday && s >= 0 && en >= 0 && jamNow >= s && jamNow < en;
+                const isPast = isSelectedToday && en >= 0 && jamNow >= en;
+                const isNext = isSelectedToday && !isNow && !isPast && entries.slice(0, idx).every(prev => {
                     const pe = parseJam(prev.selesai); return pe < 0 || jamNow >= pe;
                 });
 
-                if (isNow) {
-                    return `<div class="dash-jadwal-current" style="display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:12px;margin-bottom:6px;">
-                        <!-- Indikator aktif -->
-                        <div style="display:flex;flex-direction:column;align-items:center;gap:3px;flex-shrink:0;">
-                            <div style="width:8px;height:8px;border-radius:50%;background:#00D4FF;box-shadow:0 0 10px #00D4FF;animation:pulse 1s infinite;"></div>
-                            <div style="width:1px;height:0;"></div>
-                        </div>
-                        <!-- Jam -->
-                        <div style="flex-shrink:0;min-width:80px;">
-                            <div class="dash-jadwal-current-time" style="font-size:10px;font-weight:900;color:#00D4FF;font-family:monospace;letter-spacing:.03em;">${jamStr}</div>
-                        </div>
-                        <!-- Mapel -->
-                        <div style="flex:1;min-width:0;">
-                            <div class="dash-jadwal-current-name" style="font-size:16px;font-weight:900;color:#E5E7EB;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${e.mapel}</div>
-                        </div>
-                        <!-- Badge -->
-                        <div class="dash-jadwal-current-status" style="flex-shrink:0;padding:4px 10px;border-radius:100px;font-size:8px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;">SEDANG BERLANGSUNG</div>
-                    </div>`;
-                }
-
-                const opacity = isPast ? '0.35' : isNext ? '1' : '0.5';
-                const dotClr  = isPast ? 'rgba(0,212,255,0.2)' : isNext ? '#A855F7' : 'rgba(0,212,255,0.15)';
-                const jamClr  = isPast ? 'rgba(255,255,255,0.2)' : isNext ? '#A855F7' : 'rgba(0,212,255,0.3)';
-                const textClr = isPast ? 'rgba(255,255,255,0.25)' : isNext ? '#E5E7EB' : 'rgba(229,231,235,0.45)';
-                const bdr     = isNext ? '1px solid rgba(168,85,247,0.2)' : '1px solid rgba(255,255,255,0.05)';
-                const bg      = isNext ? 'rgba(168,85,247,0.04)' : 'rgba(255,255,255,0.02)';
-                const suffix  = isPast
-                    ? `<span style="font-size:10px;color:rgba(0,212,255,0.2);flex-shrink:0;">?</span>`
+                const activeBg = isNow ? 'rgba(22,163,74,.08)' : 'transparent';
+                const dotColor = isNow ? '#16A34A' : isPast ? '#94A3B8' : isNext ? '#A855F7' : '#67A7BE';
+                const timeColor = isNow ? '#15803D' : isPast ? '#64748B' : '#28758F';
+                const nameColor = isNow ? '#166534' : isPast ? '#64748B' : '#17384A';
+                const status = isNow
+                    ? '<span style="flex-shrink:0;padding:4px 8px;border-radius:999px;background:#DCFCE7;color:#15803D;font-size:7px;font-weight:900;letter-spacing:.08em;">BERLANGSUNG</span>'
                     : isNext
-                    ? `<span style="flex-shrink:0;padding:2px 8px;border-radius:100px;background:rgba(168,85,247,0.12);border:1px solid rgba(168,85,247,0.25);font-size:7.5px;font-weight:900;color:#A855F7;letter-spacing:.08em;text-transform:uppercase;">Next</span>`
+                    ? '<span style="flex-shrink:0;padding:4px 8px;border-radius:999px;background:#F3E8FF;color:#7E22CE;font-size:7px;font-weight:900;letter-spacing:.08em;">BERIKUTNYA</span>'
                     : '';
 
-                return `<div style="display:flex;align-items:center;gap:12px;padding:8px 14px;border-radius:10px;background:${bg};border:${bdr};margin-bottom:3px;opacity:${opacity};">
-                    <div style="width:6px;height:6px;border-radius:50%;background:${dotClr};flex-shrink:0;"></div>
-                    <div style="flex-shrink:0;min-width:80px;">
-                        <div style="font-size:9px;font-weight:700;color:${jamClr};font-family:monospace;">${jamStr}</div>
-                    </div>
-                    <div style="flex:1;min-width:0;">
-                        <div style="font-size:12px;font-weight:700;color:${textClr};overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${e.mapel}</div>
-                    </div>
-                    ${suffix}
+                return `<div class="${isNow ? 'dash-jadwal-current' : ''}" style="display:grid;grid-template-columns:32px 86px minmax(0,1fr) auto;align-items:center;gap:7px;padding:7px 8px;border-radius:12px;background:${activeBg};opacity:${isPast ? '.72' : '1'};">
+                    <div style="width:10px;height:10px;border-radius:50%;background:${dotColor};justify-self:center;box-shadow:0 0 0 5px ${isNow ? 'rgba(22,163,74,.12)' : 'rgba(103,167,190,.10)'};"></div>
+                    <div style="font-size:9px;font-weight:900;color:${timeColor};font-family:monospace;white-space:nowrap;">${jamStr}</div>
+                    <div style="min-width:0;font-size:11px;font-weight:900;color:${nameColor};overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${e.mapel}</div>
+                    ${status}
                 </div>`;
             }).join('');
+        }
+
+        let dashboardAttendanceDateValue = '';
+        let dashboardJournalDateValue = '';
+
+        function toInputDate(date) {
+            return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2,'0')}-${String(date.getDate()).padStart(2,'0')}`;
+        }
+
+        function changeDashboardAttendanceDate(value) {
+            dashboardAttendanceDateValue = value;
+            renderDashboardSummary();
+        }
+
+        function changeDashboardJournalDate(value) {
+            dashboardJournalDateValue = value;
+            renderDashboardSummary();
+        }
+
+        function renderDashboardSummary() {
+            const today = new Date();
+            const attendanceInput = document.getElementById('dash-presensi-date');
+            const journalInput = document.getElementById('dash-jurnal-date');
+            if (!dashboardAttendanceDateValue) dashboardAttendanceDateValue = toInputDate(today);
+            if (!dashboardJournalDateValue) dashboardJournalDateValue = toInputDate(today);
+            if (attendanceInput && attendanceInput.value !== dashboardAttendanceDateValue) attendanceInput.value = dashboardAttendanceDateValue;
+            if (journalInput && journalInput.value !== dashboardJournalDateValue) journalInput.value = dashboardJournalDateValue;
+
+            const attendanceParts = dashboardAttendanceDateValue.split('-').map(Number);
+            const attendanceDateObj = new Date(attendanceParts[0], attendanceParts[1] - 1, attendanceParts[2]);
+            const day = attendanceDateObj.getDate();
+            const monthKey = `${attendanceParts[0]}-${String(attendanceParts[1]).padStart(2, '0')}`;
+            const dateText = attendanceDateObj.toLocaleDateString('id-ID', { weekday:'long', day:'numeric', month:'long', year:'numeric' });
+
+            const attendanceContent = document.getElementById('dash-presensi-content');
+            if (attendanceContent) {
+                const monthData = (attendanceData && attendanceData[monthKey]) || {};
+                const studentRows = (students || []).map(s => ({
+                    name: s.name,
+                    status: (monthData[s.name] && monthData[s.name][day]) || '-'
+                }));
+                const recorded = studentRows.filter(s => ['H','S','I','A','L'].includes(s.status));
+                if (!recorded.length) {
+                    attendanceContent.innerHTML = '<div style="padding:14px;border-radius:12px;background:rgba(245,158,11,0.10);border:1px solid rgba(245,158,11,0.25);color:#FCD34D;font-size:10px;font-weight:800;line-height:1.6;">Anda belum melakukan presensi siswa.<br>Silakan lakukan presensi siswa terlebih dahulu.</div>';
+                } else {
+                    const hadir = recorded.filter(s => s.status === 'H').length;
+                    const sickCount = recorded.filter(s => s.status === 'S').length;
+                    const permitCount = recorded.filter(s => s.status === 'I').length;
+                    const alfaCount = recorded.filter(s => s.status === 'A').length;
+                    const total = recorded.length || 1;
+                    const hadirPercent = Math.round((hadir / total) * 100);
+                    const sakitPercent = (sickCount / total) * 100;
+                    const izinPercent = (permitCount / total) * 100;
+                    const hadirEnd = (hadir / total) * 100;
+                    const sakitEnd = hadirEnd + sakitPercent;
+                    const izinEnd = sakitEnd + izinPercent;
+                    const sick = studentRows.filter(s => s.status === 'S');
+                    const permit = studentRows.filter(s => s.status === 'I');
+                    const alfa = studentRows.filter(s => s.status === 'A');
+                    attendanceContent.innerHTML = `
+                        <div style="display:flex;align-items:center;justify-content:center;gap:12px;min-height:150px;">
+                            <div class="dashboard-attendance-ring" style="--attendance-hadir:${hadirEnd}%;--attendance-sakit:${sakitEnd}%;--attendance-izin:${izinEnd}%;--attendance-alfa:100%;">
+                                <div class="dashboard-attendance-ring-inner">
+                                    <div><div style="font-size:24px;font-weight:900;color:#174E43;letter-spacing:-.04em;">${hadirPercent}%</div></div>
+                                </div>
+                            </div>
+                            ${(sick.length || permit.length || alfa.length) ? `
+                                <div style="width:38%;max-width:150px;max-height:138px;overflow:auto;display:grid;gap:5px;font-size:8px;line-height:1.35;scrollbar-width:thin;padding-right:2px;">
+                                    ${sick.length ? `<div><b style="color:#FDE68A;">Sakit</b><div style="color:#F7FCFF;margin-top:1px;">${sick.map(s => s.name).join(', ')}</div></div>` : ''}
+                                    ${permit.length ? `<div><b style="color:#FDBA74;">Izin</b><div style="color:#F7FCFF;margin-top:1px;">${permit.map(s => s.name).join(', ')}</div></div>` : ''}
+                                    ${alfa.length ? `<div><b style="color:#FCA5A5;">Alfa</b><div style="color:#F7FCFF;margin-top:1px;">${alfa.map(s => s.name).join(', ')}</div></div>` : ''}
+                                </div>` : ''}
+                        </div>
+                    `;
+                }
+            }
+
+            const journalContent = document.getElementById('dash-jurnal-content');
+            const dateKey = dashboardJournalDateValue;
+            if (journalContent) {
+                const entries = (journalData && journalData[dateKey]) || {};
+                const logs = Object.values(entries);
+                if (!logs.length) {
+                    journalContent.innerHTML = '<div style="display:flex;align-items:flex-start;gap:10px;padding:14px;border-radius:14px;background:rgba(255,255,255,.72);border:1px solid rgba(185,28,28,.18);box-shadow:0 8px 18px rgba(15,61,78,.08);color:#7F1D1D;font-size:10px;font-weight:800;line-height:1.55;"><div style="width:8px;height:8px;border-radius:50%;background:#DC2626;box-shadow:0 0 0 4px rgba(220,38,38,.12);flex-shrink:0;margin-top:4px;"></div><div><div style="color:#991B1B;font-size:11px;">Anda belum mengisi jurnal hari ini.</div><div style="color:#475569;font-size:9px;font-weight:700;margin-top:3px;">Silakan lengkapi Jurnal Harian.</div></div></div>';
+                } else {
+                    journalContent.innerHTML = `
+                        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+                            <span style="font-size:9px;color:#47778C;">Jumlah jurnal</span>
+                            <b style="font-size:18px;color:#0C6A91;">${logs.length}</b>
+                        </div>
+                        <div style="display:grid;gap:8px;padding-right:2px;max-height:285px;overflow-y:auto;scrollbar-width:thin;">
+                            ${logs.map((log,index) => `
+                                <div style="padding:10px 11px;border-radius:13px;background:rgba(255,255,255,.72);border:1px solid rgba(12,106,145,.10);">
+                                    <div style="display:flex;justify-content:space-between;gap:8px;">
+                                        <b style="font-size:10px;color:#0C6A91;">${index + 1}. ${log.mapel || '-'}</b>
+                                    </div>
+                                    <div style="font-size:8px;color:#475569;margin-top:5px;line-height:1.45;"><b>Materi:</b> ${log.materi || '-'}</div>
+                                    ${log.kegiatan ? `<div style="font-size:8px;color:#475569;margin-top:3px;line-height:1.45;"><b>Kegiatan:</b> ${log.kegiatan}</div>` : ''}
+                                    ${log.refleksi ? `<div style="font-size:8px;color:#475569;margin-top:3px;line-height:1.45;"><b>Hasil / Refleksi:</b> ${log.refleksi}</div>` : ''}
+                                    ${log.tindakLanjut ? `<div style="font-size:8px;color:#475569;margin-top:3px;line-height:1.45;"><b>Tindak Lanjut:</b> ${log.tindakLanjut}</div>` : ''}
+                                    ${log.cp ? `<div style="font-size:8px;color:#64748B;margin-top:3px;line-height:1.45;"><b>CP/ATP:</b> ${log.cp}</div>` : ''}
+                                </div>
+                            `).join('')}
+                        </div>
+                    `;
+                }
+            }
+            if (window.lucide) lucide.createIcons();
         }
 
         function setupDashboardScheduleScroll() {
@@ -8872,9 +9463,6 @@
             });
 
             const currentId = currentSlot ? currentSlot.slotId : null;
-            if (currentId && currentId !== _lastActiveSlot) {
-                showJadwalPopup(currentSlot.mapel, currentSlot.jam);
-            }
             _lastActiveSlot = currentId;
             renderDashJadwal();
         }
@@ -9284,7 +9872,7 @@
                     ? '<p class="text-[10px] font-semibold" style="color:#B45309;">Data lama berupa tautan. Edit untuk mengisi CP/ATP langsung di sini.</p>'
                     : '';
                 return `
-                <article class="rounded-2xl p-5 space-y-4" style="background:#FFFFFF;border:1px solid #B8D7E0;box-shadow:0 6px 18px rgba(15,23,42,0.06);">
+                <article class="rounded-2xl p-5 space-y-4 flex-none" style="width:min(320px,82vw);background:#FFFFFF;border:1px solid #B8D7E0;box-shadow:0 6px 18px rgba(15,23,42,0.06);">
                     <div class="flex items-start justify-between gap-3">
                         <div class="min-w-0">
                             <h3 class="font-black text-base" style="color:#172033;">${escapeTeksCP(v.mapel) || 'Mata Pelajaran'}</h3>
@@ -9490,10 +10078,11 @@
             let finalY = startY + 10;
             const pageHeight = doc.internal.pageSize.getHeight();
             
-            // Jangan addPage - paksa tanda tangan di halaman yang sama
-            // Kalau tidak muat, geser ke posisi yang masih ada di halaman ini
-            if (finalY + 45 > pageHeight) {
-                finalY = pageHeight - 50;
+            // Tanda tangan hanya digambar pada ruang yang memang tersedia.
+            // Caller tabel harus menyisakan area bawah; tidak boleh dipaksa ke halaman baru
+            // atau tumpang tindih dengan baris tabel terakhir.
+            if (finalY + 45 > pageHeight - 12) {
+                finalY = pageHeight - 57;
             }
             
             doc.setFontSize(9); doc.setFont("helvetica", "normal");
@@ -9781,7 +10370,7 @@
             const monthKey = `${y}-${(mIdx+1).toString().padStart(2, '0')}`;
             
             const { jsPDF } = window.jspdf; 
-            const doc = new jsPDF('p', 'mm', 'a4');
+            const doc = new jsPDF('l', 'mm', 'a4');
             getPdfHeader(doc, `JURNAL KBM HARIAN - ${mText.toUpperCase()} ${y}`);
             
             const tableData = [];
@@ -9791,24 +10380,75 @@
                 const dateKey = `${monthKey}-${i.toString().padStart(2, '0')}`;
                 const logs = journalData[dateKey] ? Object.values(journalData[dateKey]) : [];
                 const dayName = new Intl.DateTimeFormat('id-ID', {weekday: 'long'}).format(new Date(y, mIdx, i));
+                const monthAttendance = attendanceData[monthKey] || {};
+                const statusCounts = { H:0, S:0, I:0, A:0, L:0 };
+                const statusNames = { S:[], I:[], A:[] };
+                students.forEach(s => {
+                    const status = monthAttendance[s.name]?.[i] || '-';
+                    if (Object.prototype.hasOwnProperty.call(statusCounts, status)) statusCounts[status]++;
+                    if (status === 'S') statusNames.S.push(s.name);
+                    if (status === 'I') statusNames.I.push(s.name);
+                    if (status === 'A') statusNames.A.push(s.name);
+                });
+                const attendanceText = [
+                    `Hadir ${statusCounts.H}`,
+                    `Sakit ${statusCounts.S}`,
+                    `Izin ${statusCounts.I}`,
+                    `Alfa ${statusCounts.A}`
+                ].join('\n') +
+                (statusNames.S.length ? `\nSakit: ${statusNames.S.join(', ')}` : '') +
+                (statusNames.I.length ? `\nIzin: ${statusNames.I.join(', ')}` : '') +
+                (statusNames.A.length ? `\nAlfa: ${statusNames.A.join(', ')}` : '');
                 if (logs.length > 0) {
                     logs.forEach((log, lIdx) => {
-                        tableData.push([lIdx === 0 ? `${dayName},\n${i}/${mIdx+1}/${y}` : '', log.mapel, log.cp, log.materi]);
+                        tableData.push([lIdx === 0 ? `${dayName},\n${i}/${mIdx+1}/${y}` : '', log.mapel, log.cp, `${log.materi || '-'}\n\nKegiatan:\n${log.kegiatan || '-'}\n\nHasil/Refleksi:\n${log.refleksi || '-'}\n\nTindak Lanjut:\n${log.tindakLanjut || '-'}`, lIdx === 0 ? attendanceText : '']);
                     });
                 } else {
                     const isWeekend = new Date(y, mIdx, i).getDay() === 0 || new Date(y, mIdx, i).getDay() === 6;
-                    if(!isWeekend) tableData.push([`${dayName}, ${i}/${mIdx+1}/${y}`, '-', '-', '-']);
+                    if(!isWeekend) tableData.push([`${dayName}, ${i}/${mIdx+1}/${y}`, '-', '-', '-', attendanceText]);
                 }
             }
 
             doc.autoTable({
-                head: [['Hari, Tanggal', 'Mata Pelajaran', 'CP/ATP', 'Materi / Kegiatan']],
+                head: [['Hari, Tanggal', 'Mata Pelajaran', 'CP/ATP', 'Materi / Kegiatan / Refleksi / Tindak Lanjut', 'Kehadiran Siswa']],
                 body: tableData,
                 startY: 48,
-                styles: { fontSize: 8, cellPadding: 3 },
-                headStyles: { fillColor: [79, 70, 229] },
-                columnStyles: { 0: { cellWidth: 35, fontStyle: 'bold' }, 1: { cellWidth: 30 }, 2: { cellWidth: 50 }, 3: { cellWidth: 50 } },
-                margin: { left: 20, right: 20 }
+                styles: {
+                    fontSize: 7,
+                    cellPadding: 2.2,
+                    overflow: 'linebreak',
+                    valign: 'top',
+                    lineColor: [210, 224, 232],
+                    lineWidth: 0.1
+                },
+                headStyles: {
+                    fillColor: [0, 107, 143],
+                    textColor: [255, 255, 255],
+                    fontStyle: 'bold',
+                    fontSize: 7.2,
+                    valign: 'middle',
+                    halign: 'center'
+                },
+                alternateRowStyles: { fillColor: [246, 250, 252] },
+                rowPageBreak: 'avoid',
+                showHead: 'everyPage',
+                columnStyles: {
+                    0: { cellWidth: 30, fontStyle: 'bold' },
+                    1: { cellWidth: 32 },
+                    2: { cellWidth: 42 },
+                    3: { cellWidth: 118 },
+                    4: { cellWidth: 51 }
+                },
+                margin: { left: 12, right: 12, top: 14, bottom: 58 },
+                didDrawPage: data => {
+                    if (data.pageNumber > 1) {
+                        doc.setFont('helvetica', 'bold');
+                        doc.setFontSize(8);
+                        doc.setTextColor(71, 85, 105);
+                        doc.text(`JURNAL KBM HARIAN - ${mText.toUpperCase()} ${y} (LANJUTAN)`, doc.internal.pageSize.getWidth() / 2, 8, { align: 'center' });
+                        doc.setTextColor(0, 0, 0);
+                    }
+                }
             });
             addPdfFooter(doc, doc.lastAutoTable.finalY, 'general');
             window.open(doc.output('bloburl'), '_blank');
