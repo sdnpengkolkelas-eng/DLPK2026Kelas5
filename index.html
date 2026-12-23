@@ -375,6 +375,68 @@
             top: 50%; left: 50%; transform: translate(-50%,-50%);
             pointer-events: none;
         }
+        body.logout-transition #opening-screen {
+            animation: logoutOpeningReveal 700ms cubic-bezier(.22,1,.36,1) both;
+        }
+        @keyframes logoutOpeningReveal {
+            0% { opacity: 0; }
+            100% { opacity: 1; }
+        }
+        #login-success-transition {
+            position: fixed;
+            inset: 0;
+            z-index: 12000;
+            display: grid;
+            place-items: center;
+            background: rgba(247,251,255,.88);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity .28s ease, visibility .28s ease;
+        }
+        #login-success-transition.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+        .login-success-orb {
+            width: 118px;
+            height: 118px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            background: conic-gradient(from 210deg,#00A3D9 0 72%,#DCEBF1 72% 100%);
+            box-shadow: 0 18px 48px rgba(0,107,143,.22), inset 0 0 0 1px rgba(255,255,255,.7);
+            animation: loginOrbSpin 1.05s linear infinite;
+        }
+        .login-success-orb-inner {
+            width: 86px;
+            height: 86px;
+            border-radius: 50%;
+            background: #FFFFFF;
+            display: grid;
+            place-items: center;
+            color: #006B8F;
+            box-shadow: 0 8px 24px rgba(15,61,78,.12);
+        }
+        .login-success-orb.success {
+            animation: none;
+            background: #22C55E;
+        }
+        .login-success-orb.success .login-success-orb-inner {
+            color: #15803D;
+        }
+        @keyframes loginOrbSpin {
+            to { transform: rotate(360deg); }
+        }
+        @keyframes loginSuccessPop {
+            0% { transform: scale(.72); opacity: 0; }
+            55% { transform: scale(1.08); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        #main-sidebar, main {
+            transition: opacity 240ms ease, transform 240ms cubic-bezier(.22,1,.36,1);
+        }
         @keyframes moveBg {
             from { transform: translate(0, 0); }
             to { transform: translate(-5%, -5%); }
@@ -5626,6 +5688,20 @@
         </div>
     </div>
 
+    <div id="login-success-transition" aria-live="polite" aria-hidden="true">
+        <div style="display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center;">
+            <div class="login-success-orb" id="login-success-orb">
+                <div class="login-success-orb-inner">
+                    <i id="login-success-icon" data-lucide="loader-circle" style="width:30px;height:30px;animation:spin 1s linear infinite;"></i>
+                </div>
+            </div>
+            <div>
+                <div id="login-success-title" style="color:#17384A;font-size:14px;font-weight:900;letter-spacing:.02em;">Memverifikasi akun</div>
+                <div id="login-success-subtitle" style="color:#64748B;font-size:9px;font-weight:700;margin-top:5px;letter-spacing:.08em;text-transform:uppercase;">Menyiapkan ruang kerja</div>
+            </div>
+        </div>
+    </div>
+
     <!-- Final Minimal Login Screen -->
     <div id="login-screen" class="hidden flex">
         <div class="login-stage">
@@ -7370,6 +7446,11 @@
         }
 
         window.onload = () => {
+            if (sessionStorage.getItem('dlpkLogoutTransition') === 'true') {
+                sessionStorage.removeItem('dlpkLogoutTransition');
+                document.body.classList.add('logout-transition');
+                setTimeout(() => document.body.classList.remove('logout-transition'), 900);
+            }
             const statusText = document.getElementById('loading-status');
             const steps = ["Menghubungkan Database", "Memuat Data Siswa", "Sinkronisasi Presensi", "Menyiapkan Dashboard"];
             let step = 0;
@@ -7391,6 +7472,8 @@
         function showLoginScreen() {
             const loginScreen = document.getElementById('login-screen');
             const openingScreen = document.getElementById('opening-screen');
+            loginScreen.classList.remove('hidden');
+            openingScreen.classList.remove('hidden');
             loginScreen.classList.remove('hidden');
             openingScreen.classList.add('entry-ready', 'entry-center');
             loginScreen.classList.add('entry-ready', 'entry-center');
@@ -7447,7 +7530,13 @@
             const user = firebaseAuth.currentUser;
             if (user && user.uid === OWNER_UID) {
                 loadFirebaseData();
-                masukDashboard();
+                const transition = document.getElementById('login-success-transition');
+                if (transition?.classList.contains('visible')) {
+                    // Attempt login closes this overlay and opens the dashboard.
+                    return;
+                } else {
+                    masukDashboard();
+                }
             } else {
                 showLoginScreen();
             }
@@ -7469,6 +7558,7 @@
         });
 
         function masukDashboard() {
+            if (document.body.classList.contains('app-ready')) return;
             document.body.classList.add('app-ready');
             document.getElementById('opening-screen')?.classList.add('hidden');
             const loginScreen = document.getElementById('login-screen');
@@ -7509,6 +7599,7 @@
                 return;
             }
             button.disabled = true;
+            let successOverlayStarted = false;
             try {
                 const credential = await firebaseAuth.signInWithEmailAndPassword(email, password);
                 if (credential.user.uid !== OWNER_UID) {
@@ -7516,8 +7607,32 @@
                     showToast('Akun ini tidak diizinkan mengakses aplikasi.', 'error');
                     return;
                 }
+                successOverlayStarted = true;
+                const transition = document.getElementById('login-success-transition');
+                transition?.classList.add('visible');
+                transition?.setAttribute('aria-hidden', 'false');
+                if (window.lucide) lucide.createIcons();
                 passwordInput.value = '';
-                showToast('Login Firebase berhasil.', 'success');
+                setTimeout(() => {
+                    const orb = document.getElementById('login-success-orb');
+                    const title = document.getElementById('login-success-title');
+                    const subtitle = document.getElementById('login-success-subtitle');
+                    const iconHost = document.getElementById('login-success-icon')?.parentElement;
+                    orb?.classList.add('success');
+                    if (iconHost) iconHost.innerHTML = '<i data-lucide="check" style="width:34px;height:34px;stroke-width:3;"></i>';
+                    if (title) title.textContent = 'Berhasil';
+                    if (subtitle) subtitle.textContent = 'Membuka halaman utama';
+                    if (window.lucide) lucide.createIcons();
+                    const inner = orb?.querySelector('.login-success-orb-inner');
+                    if (inner) inner.style.animation = 'loginSuccessPop .45s cubic-bezier(.22,1,.36,1)';
+                }, 650);
+                setTimeout(() => {
+                    const transition = document.getElementById('login-success-transition');
+                    transition?.classList.remove('visible');
+                    transition?.setAttribute('aria-hidden', 'true');
+                    loadFirebaseData();
+                    masukDashboard();
+                }, 1350);
             } catch (error) {
                 const messages = {
                     'auth/invalid-email': 'Format email tidak valid.',
@@ -7531,16 +7646,49 @@
                 passwordInput.value = '';
                 passwordInput.focus();
             } finally {
-                button.disabled = false;
+                if (!successOverlayStarted) button.disabled = false;
             }
         }
 
         function logout() {
             dlpkConfirm('Apakah Anda yakin ingin keluar dari sistem?', function() {
                 stopFirebaseListeners();
-                firebaseAuth.signOut().then(() => window.location.reload()).catch(error => {
-                    showToast(`Gagal keluar dari akun Firebase (${error.code || 'unknown'}).`, 'error');
-                });
+                const app = document.querySelector('main');
+                const sidebar = document.getElementById('main-sidebar');
+                const header = document.querySelector('header');
+                if (app) {
+                    app.style.transition = 'opacity 240ms ease, transform 240ms ease';
+                    app.style.opacity = '0';
+                    app.style.transform = 'translateY(8px) scale(.995)';
+                }
+                if (sidebar) sidebar.style.transition = 'opacity 240ms ease';
+                if (sidebar) sidebar.style.opacity = '0';
+                if (header) header.style.transition = 'opacity 240ms ease';
+                if (header) header.style.opacity = '0';
+                setTimeout(() => {
+                    firebaseAuth.signOut().then(() => {
+                        document.body.classList.remove('app-ready');
+                        if (app) {
+                            app.style.opacity = '1';
+                            app.style.transform = 'none';
+                        }
+                        if (sidebar) {
+                            sidebar.style.opacity = '1';
+                            sidebar.classList.add('hidden');
+                        }
+                        if (header) header.style.opacity = '1';
+                        if (header) header.classList.add('hidden');
+                        showLoginScreen();
+                    }).catch(error => {
+                        if (app) {
+                            app.style.opacity = '1';
+                            app.style.transform = 'none';
+                        }
+                        if (sidebar) sidebar.style.opacity = '1';
+                        if (header) header.style.opacity = '1';
+                        showToast(`Gagal keluar dari akun Firebase (${error.code || 'unknown'}).`, 'error');
+                    });
+                }, 260);
             });
         }
 
