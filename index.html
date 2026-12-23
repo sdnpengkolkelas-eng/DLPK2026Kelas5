@@ -1237,6 +1237,14 @@
             box-shadow: 0 0 0 4px rgba(14, 165, 195, 0.10);
         }
         .login-input-wrapper input::placeholder { color: #94a3b8; }
+        #login-password-error {
+            display: none;
+            margin: -10px 0 14px;
+            color: #dc2626;
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-align: left;
+        }
         .login-form-side > button {
             width: 100%;
             margin-top: 4px;
@@ -5717,8 +5725,9 @@
 
                     <div class="login-input-wrapper">
                         <i data-lucide="lock" class="w-5 h-5"></i>
-                        <input type="password" id="login-password" placeholder="Kata sandi Firebase" autocomplete="current-password" onkeyup="if(event.key === 'Enter') attemptLogin()">
+                        <input type="password" id="login-password" placeholder="Kata sandi Firebase" autocomplete="current-password" oninput="const error=document.getElementById('login-password-error'); if(error){error.textContent=''; error.style.display='none';}" onkeyup="if(event.key === 'Enter') attemptLogin()">
                     </div>
+                    <div id="login-password-error" role="alert" aria-live="polite"></div>
 
                     <button id="login-submit" onclick="attemptLogin()" class="w-[200px] self-center btn-primary py-3 text-xs rounded-xl shadow-lg shadow-[#00CEC9]/20 flex items-center justify-center gap-2">
                         <span>Masuk Sekarang</span>
@@ -7593,7 +7602,12 @@
             const email = document.getElementById('login-email').value.trim();
             const passwordInput = document.getElementById('login-password');
             const button = document.getElementById('login-submit');
+            const passwordError = document.getElementById('login-password-error');
             const password = passwordInput.value;
+            if (passwordError) {
+                passwordError.textContent = '';
+                passwordError.style.display = 'none';
+            }
             if (!email || !password) {
                 showToast('Masukkan email dan kata sandi Firebase Anda.', 'error');
                 return;
@@ -7643,6 +7657,10 @@
                     'auth/network-request-failed': 'Koneksi internet bermasalah. Periksa koneksi Anda.'
                 };
                 showToast(messages[error.code] || `Login gagal (${error.code || 'unknown'}).`, 'error');
+                if (passwordError && (error.code === 'auth/wrong-password' || error.code === 'auth/invalid-credential')) {
+                    passwordError.textContent = 'Password salah.';
+                    passwordError.style.display = 'block';
+                }
                 passwordInput.value = '';
                 passwordInput.focus();
             } finally {
